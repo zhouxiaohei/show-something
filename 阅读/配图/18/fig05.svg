@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif;" width="1100" height="1060" viewBox="0 0 1100 1060" role="img" aria-labelledby="m18-5-title m18-5-desc">
+  <title id="m18-5-title">LoRA / QLoRA：冻结基座，学习低秩增量</title>
+  <desc id="m18-5-desc">同一个输入走两路。冻结的原矩阵给出基本结果，训练矩阵 A 和 B 给出增量，缩放后相加。QLoRA 用四位权重存储量化基座。</desc>
+  <defs>
+    <linearGradient id="m18-5-trend">
+      <stop stop-color="#DFEEFF" />
+      <stop offset=".5" stop-color="#E8E1F5" />
+      <stop offset="1" stop-color="#FAEAD8" />
+    </linearGradient>
+    <marker id="m18-5-arr-526579" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#526579" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="m18-5-arr-257a55" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#257A55" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="m18-5-arr-236ac2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#236AC2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1100" height="1060" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.3" />
+  <text x="38" y="48" font-size="18" fill="#236AC2" text-anchor="start" font-weight="600">05</text>
+  <text x="88" y="48" font-size="29" fill="#172B43" text-anchor="start" font-weight="600">LoRA / QLoRA：冻结基座，学习低秩增量</text>
+  <text x="88" y="79" font-size="17" fill="#526579" text-anchor="start" font-weight="400">绿色只表示可训练适配器；量化改变基座的存储与计算方式</text>
+  <text x="64" y="291" font-size="22" fill="#172B43" text-anchor="start" font-weight="600">输入 z</text>
+  <text x="64" y="320" font-size="17" fill="#526579" text-anchor="start" font-weight="400">d_in 维</text>
+  <circle cx="213" cy="307" r="3.5" fill="#236AC2" />
+  <path d="M139 307L213 307" fill="none" stroke="#236AC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M213 307V239H380" fill="none" stroke="#526579" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-5-arr-526579)" />
+  <rect x="385" y="188" width="296" height="103" rx="12" fill="#F1EDFA" stroke="#6A55A1" stroke-width="1.3" />
+  <text x="533.0" y="235.5" font-size="25" fill="#172B43" text-anchor="middle" font-weight="600">冻结的 W₀</text>
+  <text x="533.0" y="263.5" font-size="16" fill="#526579" text-anchor="middle" font-weight="400">d_out × d_in</text>
+  <path d="M681 239H944V289" fill="none" stroke="#526579" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-5-arr-526579)" />
+  <path d="M213 307V479H335" fill="none" stroke="#257A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-5-arr-257a55)" />
+  <rect x="341" y="452" width="177" height="54" rx="12" fill="#E8F5ED" stroke="#257A55" stroke-width="1.3" />
+  <text x="430" y="486" font-size="22" fill="#172B43" text-anchor="middle" font-weight="600">A · 降维</text>
+  <path d="M523 479L610 479" fill="none" stroke="#257A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-5-arr-257a55)" />
+  <text x="565" y="456" font-size="18" fill="#257A55" text-anchor="middle" font-weight="400">r 维</text>
+  <rect x="616" y="402" width="68" height="154" rx="12" fill="#E8F5ED" stroke="#257A55" stroke-width="1.3" />
+  <text x="650" y="489" font-size="26" fill="#172B43" text-anchor="middle" font-weight="600">B</text>
+  <text x="650" y="590" font-size="18" fill="#257A55" text-anchor="middle" font-weight="400">升维</text>
+  <rect x="744" y="452" width="90" height="54" rx="12" fill="#E8F5ED" stroke="#257A55" stroke-width="1.3" />
+  <text x="789.0" y="486.0" font-size="20" fill="#172B43" text-anchor="middle" font-weight="600">× α/r</text>
+  <path d="M689 479L739 479" fill="none" stroke="#257A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-5-arr-257a55)" />
+  <path d="M834 479H944V325" fill="none" stroke="#257A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-5-arr-257a55)" />
+  <circle cx="944" cy="307" r="18" fill="#FFFFFF" stroke="#172B43" stroke-width="1.6" />
+  <text x="944" y="314" font-size="25" fill="#172B43" text-anchor="middle" font-weight="400">+</text>
+  <path d="M962 307L1036 307" fill="none" stroke="#236AC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-5-arr-236ac2)" />
+  <text x="1036" y="284" font-size="22" fill="#172B43" text-anchor="middle" font-weight="600">输出 y</text>
+  <text x="430" y="544" font-size="19" fill="#526579" text-anchor="middle" font-weight="400">r × d_in</text>
+  <text x="650" y="621" font-size="19" fill="#526579" text-anchor="middle" font-weight="400">d_out × r</text>
+  <text x="549" y="679" font-size="28" fill="#172B43" text-anchor="middle" font-weight="600">y = W₀z + (α/r) · B(Az)</text>
+  <text x="549" y="717" font-size="18" fill="#526579" text-anchor="middle" font-weight="400">列向量约定 · r 远小于原维度 · 冻结 W₀，通常只更新 A、B</text>
+  <path d="M40 752L1060 752" fill="none" stroke="#9BACBC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="40" y="793" font-size="23" fill="#172B43" text-anchor="start" font-weight="600">LoRA</text>
+  <rect x="169" y="771" width="136" height="27" rx="6" fill="#F1EDFA" stroke="none" stroke-width="1.3" />
+  <text x="237.0" y="790" font-size="14" fill="#6A55A1" text-anchor="middle" font-weight="600">浮点基座</text>
+  <text x="40" y="837" font-size="19" fill="#526579" text-anchor="start" font-weight="400">冻结原权重 + 可训练低秩支路</text>
+  <text x="574" y="793" font-size="23" fill="#172B43" text-anchor="start" font-weight="600">QLoRA</text>
+  <rect x="745" y="771" width="149" height="27" rx="6" fill="#F1EDFA" stroke="none" stroke-width="1.3" />
+  <text x="819.5" y="790" font-size="14" fill="#6A55A1" text-anchor="middle" font-weight="600">4-bit 基座</text>
+  <text x="574" y="837" font-size="18" fill="#526579" text-anchor="start" font-weight="400">4-bit 存储 → 反量化 → BF16 / FP16 计算</text>
+  <text x="574" y="877" font-size="17" fill="#526579" text-anchor="start" font-weight="400">原论文组合：NF4 · 双重量化 · 分页优化器</text>
+  <text x="40" y="925" font-size="21" fill="#172B43" text-anchor="start" font-weight="600">部署可选合并：W合并 = W₀ + (α/r)BA</text>
+  <text x="40" y="960" font-size="17" fill="#526579" text-anchor="start" font-weight="400">合并后没有额外适配器支路；量化合并取决于后端，并可能引入重新量化误差。</text>
+  <path d="M38 1002L1062 1002" fill="none" stroke="#9BACBC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="38" y="1031" font-size="15" fill="#526579" text-anchor="start" font-weight="400">注入位置、rank 与可训练参数占比都是配置项；QLoRA 常覆盖 Attention 和 FFN 的主干线性层。</text>
+</svg>

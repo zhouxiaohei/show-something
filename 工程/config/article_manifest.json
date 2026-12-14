@@ -214,5 +214,18 @@
     "version": "0.2-review",
     "quick": "工程/scripts/articles/10-quick.html",
     "updated": "2026-11-27"
+  },
+  {
+    "n": "18",
+    "id": "show-18",
+    "title": "钥匙在哪个盒子里？七张图看懂大模型如何回答和学习",
+    "markdown": "原文/钥匙在哪个盒子里？七张图看懂大模型如何回答和学习.md",
+    "html": "阅读/讲解-18-大模型如何回答和学习.html",
+    "category": "Agent 引擎与记忆",
+    "summary": "一把钥匙，两个盒子。换个问法、补一句提醒、拿错题去微调，模型里分别变了什么？从“红色”两个字的分词实测出发，沿七张图看懂 Transformer、LoRA 和 KV 缓存。",
+    "dateNote": "以常见的纯文本自回归 Transformer 为例。分词计数来自本地运行，题目、概率和解码步骤用于演示。核对于 2026 年 12 月 14 日。",
+    "version": "0.1-review",
+    "quick": "工程/scripts/articles/18-quick.html",
+    "updated": "2026-12-14"
   }
 ]

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">钥匙在哪个盒子里？</title>
+  <desc id="desc">一把黄铜钥匙从蓝盒移到红盒，浅色的公交卡留在蓝盒中。</desc>
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#355073" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#101929" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#5899da"/><stop offset="1" stop-color="#284871"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ee817b"/><stop offset="1" stop-color="#8a424d"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2=".65" y2="1">
+      <stop stop-color="#fff2bf"/><stop offset="1" stop-color="#edb56b"/>
+    </linearGradient>
+  </defs>
+  <path fill="#101929" d="M0 0h800v460H0z"/>
+  <ellipse cx="400" cy="230" rx="430" ry="285" fill="url(#glow)"/>
+  <g fill="#080f1b" opacity=".66">
+    <ellipse cx="242" cy="370" rx="130" ry="27"/>
+    <ellipse cx="562" cy="370" rx="130" ry="27"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M270 165Q342 37 481 91" stroke="#b4d9d6" stroke-width="6" stroke-dasharray="11 19"/>
+    <path d="m466 61 24 32-39 9" stroke="#b4d9d6" stroke-width="8"/>
+    <path d="m126 229 115-45 115 45-115 60z" fill="#142740" stroke="#94c9ff" stroke-width="5"/>
+    <g transform="translate(183 166) rotate(-12 57 57)">
+      <rect width="116" height="118" rx="14" fill="#a9dedc"/>
+      <path d="M0 24h116v19H0z" fill="#347282"/>
+      <path d="M20 64h33" stroke="#347282" stroke-width="9"/>
+    </g>
+    <path d="m126 229 115 47v119l-115-48z" fill="url(#blue)" stroke="#8ec6fa" stroke-width="4"/>
+    <path d="m356 229-115 47v119l115-48z" fill="#254b76" stroke="#8ec6fa" stroke-width="4"/>
+    <path d="m446 229 115-45 115 45-115 60z" fill="#412632" stroke="#ffa091" stroke-width="5"/>
+    <g transform="translate(580 115) rotate(22)">
+      <circle r="45" stroke="#172334" stroke-width="33"/>
+      <path d="M0 49v114m0-48h36M0 155h33" stroke="#192437" stroke-width="35"/>
+      <path d="M0 49v114m0-48h36M0 155h33" stroke="#eeb76c" stroke-width="25"/>
+      <circle r="45" stroke="url(#gold)" stroke-width="24"/>
+      <path d="M-32-22a39 39 0 0 1 41-16" stroke="#fff5ca" stroke-width="6"/>
+    </g>
+    <path d="m446 229 115 47v119l-115-48z" fill="url(#red)" stroke="#ffa091" stroke-width="4"/>
+    <path d="m676 229-115 47v119l115-48z" fill="#823e4a" stroke="#ffa091" stroke-width="4"/>
+  </g>
+</svg>

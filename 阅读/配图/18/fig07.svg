@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif;" width="1100" height="1010" viewBox="0 0 1100 1010" role="img" aria-labelledby="m18-7-title m18-7-desc">
+  <title id="m18-7-title">推理：Prefill → Decode，KV cache 复用历史</title>
+  <desc id="m18-7-desc">预填充处理整段提示并选出第一个新 token。后续解码一步读入一个新 token，把它的键和值加入缓存并预测下一个。</desc>
+  <defs>
+    <linearGradient id="m18-7-trend">
+      <stop stop-color="#DFEEFF" />
+      <stop offset=".5" stop-color="#E8E1F5" />
+      <stop offset="1" stop-color="#FAEAD8" />
+    </linearGradient>
+    <marker id="m18-7-arr-236ac2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#236AC2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="m18-7-arr-a65a20" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#A65A20" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+    <marker id="m18-7-arr-6a55a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#6A55A1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1100" height="1010" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.3" />
+  <text x="38" y="48" font-size="18" fill="#236AC2" text-anchor="start" font-weight="600">07</text>
+  <text x="88" y="48" font-size="29" fill="#172B43" text-anchor="start" font-weight="600">推理：Prefill → Decode，KV cache 复用历史</text>
+  <text x="88" y="79" font-size="17" fill="#526579" text-anchor="start" font-weight="400">参数保持不变 · 变化的是上下文、生成 token 与各层缓存</text>
+  <text x="40" y="145" font-size="25" fill="#236AC2" text-anchor="start" font-weight="600">01 · Prefill</text>
+  <text x="40" y="178" font-size="18" fill="#526579" text-anchor="start" font-weight="400">批量处理输入，产生第一个新 token</text>
+  <text x="620" y="145" font-size="25" fill="#236AC2" text-anchor="start" font-weight="600">02 · Decode</text>
+  <text x="620" y="178" font-size="18" fill="#526579" text-anchor="start" font-weight="400">每轮处理新 token，继续生成</text>
+  <rect x="40" y="221" width="397" height="72" rx="12" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <text x="238.5" y="264.0" font-size="23" fill="#172B43" text-anchor="middle" font-weight="600">输入 token 序列</text>
+  <rect x="74" y="321" width="35" height="35" rx="5" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <rect x="126" y="321" width="35" height="35" rx="5" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <rect x="178" y="321" width="35" height="35" rx="5" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <rect x="230" y="321" width="35" height="35" rx="5" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <rect x="282" y="321" width="35" height="35" rx="5" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <rect x="334" y="321" width="35" height="35" rx="5" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <rect x="40" y="396" width="397" height="91" rx="12" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <text x="238.5" y="437.5" font-size="21" fill="#172B43" text-anchor="middle" font-weight="600">模型前向 · 一次处理整段输入</text>
+  <text x="238.5" y="465.5" font-size="16" fill="#526579" text-anchor="middle" font-weight="400">因果注意力：每个位置只能看此前与自身</text>
+  <path d="M239 297L239 315" fill="none" stroke="#236AC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-236ac2)" />
+  <path d="M239 361L239 391" fill="none" stroke="#236AC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-236ac2)" />
+  <rect x="40" y="560" width="397" height="80" rx="12" fill="#FFF2E7" stroke="#A65A20" stroke-width="1.3" />
+  <text x="238.5" y="607.0" font-size="20" fill="#172B43" text-anchor="middle" font-weight="600">末位置 logits → 选择首个新 token</text>
+  <path d="M239 492L239 555" fill="none" stroke="#236AC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-236ac2)" />
+  <rect x="620" y="221" width="437" height="72" rx="12" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <text x="838.5" y="264.0" font-size="23" fill="#172B43" text-anchor="middle" font-weight="600">当前新 token</text>
+  <rect x="620" y="396" width="437" height="91" rx="12" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
+  <text x="838.5" y="437.5" font-size="21" fill="#172B43" text-anchor="middle" font-weight="600">模型前向 · 一次处理一个新 token</text>
+  <text x="838.5" y="465.5" font-size="16" fill="#526579" text-anchor="middle" font-weight="400">读取历史 K/V，同时写入新 K/V</text>
+  <path d="M838 297L838 391" fill="none" stroke="#236AC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-236ac2)" />
+  <rect x="620" y="560" width="437" height="80" rx="12" fill="#FFF2E7" stroke="#A65A20" stroke-width="1.3" />
+  <text x="838.5" y="607.0" font-size="22" fill="#172B43" text-anchor="middle" font-weight="600">logits → 选择下一个 token</text>
+  <path d="M838 492L838 555" fill="none" stroke="#236AC2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-236ac2)" />
+  <path d="M437 600H524V257H615" fill="none" stroke="#A65A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-a65a20)" />
+  <rect x="359" y="732" width="400" height="133" rx="12" fill="#F1EDFA" stroke="#6A55A1" stroke-width="1.3" />
+  <text x="559" y="763" font-size="23" fill="#172B43" text-anchor="middle" font-weight="600">KV cache · 每层各有缓存</text>
+  <rect x="385" y="786" width="35" height="29" rx="4" fill="#FFFFFF" stroke="#6A55A1" stroke-width="1.3" />
+  <rect x="433" y="786" width="35" height="29" rx="4" fill="#FFFFFF" stroke="#6A55A1" stroke-width="1.3" />
+  <rect x="481" y="786" width="35" height="29" rx="4" fill="#FFFFFF" stroke="#6A55A1" stroke-width="1.3" />
+  <rect x="529" y="786" width="35" height="29" rx="4" fill="#FFFFFF" stroke="#6A55A1" stroke-width="1.3" />
+  <rect x="577" y="786" width="35" height="29" rx="4" fill="#FFFFFF" stroke="#6A55A1" stroke-width="1.3" />
+  <rect x="625" y="786" width="35" height="29" rx="4" fill="#FFFFFF" stroke="#6A55A1" stroke-width="1.3" />
+  <rect x="673" y="786" width="35" height="29" rx="4" fill="#FFFFFF" stroke="#6A55A1" stroke-width="1.3" />
+  <text x="559" y="844" font-size="17" fill="#526579" text-anchor="middle" font-weight="400">历史 K / V，不是模型权重</text>
+  <path d="M40 445H14V797H354" fill="none" stroke="#6A55A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-6a55a1)" />
+  <text x="60" y="706" font-size="17" fill="#6A55A1" text-anchor="middle" font-weight="400">写入</text>
+  <path d="M680 732V690H608V480H615" fill="none" stroke="#6A55A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-6a55a1)" />
+  <text x="665" y="672" font-size="17" fill="#6A55A1" text-anchor="middle" font-weight="400">读取历史</text>
+  <path d="M620 445H580V727" fill="none" stroke="#6A55A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-6a55a1)" />
+  <text x="540" y="692" font-size="17" fill="#6A55A1" text-anchor="middle" font-weight="400">追加</text>
+  <path d="M1057 600H1080V257H1062" fill="none" stroke="#A65A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-a65a20)" />
+  <text x="1020" y="347" font-size="16" fill="#A65A20" text-anchor="middle" font-weight="400">继续</text>
+  <path d="M838 645L838 680" fill="none" stroke="#A65A20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-7-arr-a65a20)" />
+  <text x="900" y="711" font-size="18" fill="#526579" text-anchor="middle" font-weight="400">结束时 → 输出文本</text>
+  <text x="40" y="916" font-size="19" fill="#172B43" text-anchor="start" font-weight="600">复用已有 K/V，避免每一轮都重算整段历史的键和值；新 token 仍需经过所有层。</text>
+  <path d="M38 952L1062 952" fill="none" stroke="#9BACBC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="38" y="981" font-size="15" fill="#526579" text-anchor="start" font-weight="400">这是常见 KV cache 推理示意；批处理、滑动窗口、推测解码与缓存量化属于进一步的实现优化。</text>
+</svg>

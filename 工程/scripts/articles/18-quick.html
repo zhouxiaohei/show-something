@@ -1,0 +1,135 @@
+<section class="content-section" id="key-story" data-toc-group="先猜一道题">
+    <p class="kicker">先试一题 · 构造案例</p>
+    <h2>最后提到蓝盒，为什么答红色？</h2>
+    <blockquote><p>小林把钥匙从蓝盒挪到了红盒。蓝盒里还有一张公交卡。钥匙现在在哪个盒子里？请用两个字回答颜色。</p></blockquote>
+    <p>钥匙去了<strong>红盒</strong>，留在蓝盒里的是公交卡。要是模型每次都抄最后出现的颜色，这道题就答错了。</p>
+    <details>
+      <summary>如果小林只是打算挪，还没动手，答案会变吗？</summary>
+      <p>会。钥匙还在蓝盒。两种说法里的“蓝盒”和“红盒”顺序相同，变化的是动作有没有发生。</p>
+    </details>
+    <p>你补一句“还没动手”，模型可能马上改口。你想让它下次遇到类似题也少犯错，就得换些题再测。<strong>读到新线索、学到新规律、接着写下一个字</strong>，模型里发生的变化各不相同。</p>
+    <p class="reader-note">先看图 01 到 04，跟着钥匙走进模型。想知道纠错和训练差在哪儿，直接看<a href="#key-lora">图 05</a> 和<a href="#key-train">图 06</a>。想知道上文怎么复用，跳到<a href="#key-cache">图 07</a>。</p>
+</section>
+
+<section class="content-section" id="key-token" data-toc-group="01　两个字，选几次">
+    <p class="kicker">01 / 07　生成</p>
+    <h2>写出“红色”，得选几次？</h2>
+    <p>分词器把文字切成模型能处理的小片段，每片叫一个 <strong>token</strong>。我把“红色”两个字交给同一个分词工具，换了两套词表，结果就不一样了。</p>
+    <div class="cards">
+      <div class="card"><h3>第一套切出 2 片</h3><p><code>o200k_base</code></p><p>“红”对应 16491，“色”对应 4472。</p></div>
+      <div class="card"><h3>第二套切出 3 片</h3><p><code>cl100k_base</code></p><p>23043 和 95 合起来是“红”，39135 是“色”。</p></div>
+    </div>
+    <p>沿用第一套，假设模型答对了。先根据整道题选出“红”。再把“红”接到题后，模型才接着选出“色”。这就走了两轮，结束标记另算。</p>
+    <figure>
+      <div class="figure-top"><span>总览</span><b>图 01｜从题目到第一个字</b></div>
+      <img width="1100" height="710" src="配图/18/fig01.svg" alt="分词后按编号查向量，经过多层 Transformer 计算候选分数。选出的新编号直接回到查表步骤。" loading="eager" decoding="async">
+      <figcaption>跟着底下的回程箭头走。选出“红”的编号后，下一轮从 Embedding 查表开始，用不着把整段文字重新切一遍。 <a href="配图/18/fig01.svg" aria-label="查看图 01 的矢量原图" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+    </figure>
+    <p>再看图里那叠紫色方块。原题里两个“蓝”查到同一串初始数字，一个连着钥匙的原位置，一个连着公交卡的位置。经过这一叠计算，两处就能带上各自的上下文。</p>
+    <p><a class="deep" href="?view=deep#s1">看分词结果和词表打分 ↗</a><a class="md-source" href="{{MD_URL}}#s1">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="key-block" data-toc-group="02　一层里的两条灰线">
+    <p class="kicker">02 / 07　单层 Transformer</p>
+    <h2>写了新线索，旧线索往哪儿放？</h2>
+    <p>假设你记下了“钥匙在蓝盒”，接着读到“挪到了红盒”。你可以保留原来的笔记，再补上一句“蓝盒是出发地，红盒是目的地”。图里每次把新结果加回原来的向量，就叫<strong>残差相加</strong>。</p>
+    <figure>
+      <div class="figure-top"><span>拆开一层</span><b>图 02｜两次补充，两次相加</b></div>
+      <img width="1100" height="1250" src="配图/18/fig02.svg" alt="注意力前有 Norm₁，前馈网络前有 Norm₂，各有灰色残差。绿色箭头指向可加装 LoRA 的投影。" loading="lazy" decoding="async">
+      <figcaption>沿左侧灰线读。第一条带来这一层的输入，第二条带来已经补过一次的结果。右侧三条绿箭头留到图 05 再看。 <a href="配图/18/fig02.svg" aria-label="查看图 02 的矢量原图" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+    </figure>
+    <p><strong>Norm₂ 也是归一化。</strong> 就像两次处理录音前都要调一调音量。第一次在注意力之前调，第二次在前馈网络之前调。中间刚加过一份新结果，所以需要重新调整数值的尺度。</p>
+    <p>右上角几块颜色互相重叠，是为了表示同一层可以同时处理多种线索。哪一层专管语法、哪一层专管理解，不能从这张示意图里划出来。</p>
+    <p><a class="deep" href="?view=deep#s2">用两行式子看懂 Norm 和残差 ↗</a><a class="md-source" href="{{MD_URL}}#s2">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="key-attend" data-toc-group="03　问的东西变了">
+    <p class="kicker">03 / 07　注意力</p>
+    <h2>同一段话，改问公交卡呢？</h2>
+    <p>答案变成蓝色。想象桌上放着两张便签，一张写钥匙的去向，一张写公交卡的位置。问的东西变了，值得细看的便签也变了。</p>
+    <p>把 <strong>Q</strong> 想成手里的查询条件，<strong>K</strong> 是每张便签上方便查找的标签，<strong>V</strong> 是便签里能带回来的内容。模型用 Q 和各个 K 算匹配程度，再按份额把 V 的内容混在一起。</p>
+    <figure>
+      <div class="figure-top"><span>注意力</span><b>图 03｜哪些线索对得上，能带回多少信息</b></div>
+      <img width="1100" height="1010" src="配图/18/fig03.svg" alt="Q 与 K 匹配，遮住未来位置并分配权重。V 按权重汇聚，多个头的输出再合并。" loading="lazy" decoding="async">
+      <figcaption>顺着最右边的 V 往下看。它绕过了打分那一步。蓝色格子是允许查看的位置，灰色格子是还没读到的下文。 <a href="配图/18/fig03.svg" aria-label="查看图 03 的矢量原图" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+    </figure>
+    <p>现实中没有一张写好答案的便签。信息分散在很多向量里。哪怕某个位置分到了七成权重，也不能说模型有七成把握答对。</p>
+    <p><a class="deep" href="?view=deep#s3">算一次加权求和，看看位置和遮罩的作用 ↗</a><a class="md-source" href="{{MD_URL}}#s3">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="key-ffn" data-toc-group="04　打算挪，还是挪了">
+    <p class="kicker">04 / 07　前馈网络</p>
+    <h2>找到了“红盒”，还得看挪没挪</h2>
+    <p>“已经挪到红盒”和“打算挪到红盒，还没动手”都能找到“红盒”。要把这两句分开，还得把动作和它的状态合在一起看。</p>
+    <p>把每个位置想成有一张草稿纸。注意力负责从别的位置取来线索，前馈网络（FFN）负责在各自的纸上加工。<strong>哪怕这一步只看自己的纸，上面也已经有前文的线索。</strong></p>
+    <figure>
+      <div class="figure-top"><span>三种设计</span><b>图 04｜同一张草稿纸，可以怎么加工</b></div>
+      <img width="1100" height="1020" src="配图/18/fig04.svg" alt="普通前馈网络先升维再降维，门控网络把两条分支相乘，混合专家用路由器选择参与计算的网络。" loading="lazy" decoding="async">
+      <figcaption>中间的乘号像调节旋钮，能改变每一项特征的强弱。最下面的分岔用来挑选参与计算的专家。两种设计可以合用。 <a href="配图/18/fig04.svg" aria-label="查看图 04 的矢量原图" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+    </figure>
+    <p>“专家”指一套可选的前馈网络。图里的 1 号和 2 号是本次选中的两套。不能据此认定一套专门看颜色，另一套专门读“还没”。</p>
+    <p><a class="deep" href="?view=deep#s4">对照 SwiGLU 和混合专家的具体实现 ↗</a><a class="md-source" href="{{MD_URL}}#s4">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="key-lora" data-toc-group="05　微调改哪里">
+    <p class="kicker">05 / 07　LoRA 与 QLoRA</p>
+    <h2>每次都把计划当结果，要改动整个模型吗？</h2>
+    <p>先把含糊的题意写清楚。要是换了人名、物品和地点，模型还反复犯同一种错，可以准备成对的例子，试试微调。回到<a href="#key-block">图 02 的三条绿线</a>，挑其中一处放大看。</p>
+    <figure>
+      <div class="figure-top"><span>低秩适配</span><b>图 05｜原来的计算照跑，旁边再学一个修正量</b></div>
+      <img width="1100" height="1060" src="配图/18/fig05.svg" alt="同一份输入分别经过冻结的原矩阵和可训练的小矩阵 A、B，支路缩放后加回。QLoRA 还压缩基座权重。" loading="lazy" decoding="async">
+      <figcaption>顺着绿色箭头，先压窄，再展开，最后加回去。图 02 里绿色箭头指向的每个位置都可以单独做选择。 <a href="配图/18/fig05.svg" aria-label="查看图 05 的矢量原图" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+    </figure>
+    <p><strong>LoRA</strong> 保留原来的大矩阵，训练旁边两块小矩阵。比如原矩阵是 4,096 × 4,096，旁路中间只留 8 维，需要更新的数就从 16,777,216 个降到 65,536 个。</p>
+    <p class="callout">单看这一处，需要更新的参数量降到了原来的 <strong>1/256</strong>。原矩阵仍要存、仍要算。想把它存得更省，经典 <strong>QLoRA</strong> 还会把基座的线性权重压到 4 位，用的时候再按需还原到较高精度计算。</p>
+    <p><a class="deep" href="?view=deep#s5">复算 1/256，查看量化与合并条件 ↗</a><a class="md-source" href="{{MD_URL}}#s5">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="key-train" data-toc-group="06　模型怎样练习">
+    <p class="kicker">06 / 07　训练</p>
+    <h2>把答案给了模型，它怎么还要猜？</h2>
+    <p>像拿一张纸盖住练习册的下半页。第一处只给看题干，目标是“红”。下一处揭开标准答案里的“红”，目标才是“色”。每个位置能看多少，由图 03 那块三角形遮罩管。</p>
+    <figure>
+      <div class="figure-top"><span>训练循环</span><b>图 06｜预测交给损失函数，梯度交给优化器</b></div>
+      <img width="1100" height="980" src="配图/18/fig06.svg" alt="标准答案用来计算损失，反向传播得到梯度，优化器更新可训练参数，另用留出的新题检验效果。" loading="lazy" decoding="async">
+      <figcaption>看最上面的横线。目标直接送去判卷。再看中间的回路，真正调整参数的是优化器。 <a href="配图/18/fig06.svg" aria-label="查看图 06 的矢量原图" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+    </figure>
+    <p>假设模型只给正确的“红”两成概率，这一处的损失约为 1.61。给到八成，损失约为 0.22。这是演算用的假设。训练要用许多这样的反馈，逐步调整允许变化的参数。</p>
+    <p>练习里也得有“还没动手”的蓝盒题。否则，光背住“看见红盒就答红色”也可能拿满分。验收时再换一组没练过的题，看已经挪了和还没挪的两题能不能一起答对。</p>
+    <p><a class="deep" href="?view=deep#s6">看看哪些位置计分，哪些参数会变 ↗</a><a class="md-source" href="{{MD_URL}}#s6">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="key-cache" data-toc-group="07　接着写为什么省事">
+    <p class="kicker">07 / 07　推理与 KV 缓存</p>
+    <h2>已经写出“红”，接下来要重读整道题吗？</h2>
+    <p>前面的字当时看不到后来的“红”。上文没改，模型参数也没变，前面算过的键和值就可以留着用。按层存下来的这些结果，叫 <strong>KV 缓存</strong>。</p>
+    <figure>
+      <div class="figure-top"><span>生成循环</span><b>图 07｜第一轮处理整道题，以后每次处理一个新片段</b></div>
+      <img width="1100" height="1010" src="配图/18/fig07.svg" alt="预填充选出首个新 token。后续解码只送入新 token，同时读取历史键值并追加本次结果。" loading="lazy" decoding="async">
+      <figcaption>左边读题时就能选出“红”。从左到右的橙色线带着“红”进入下一轮，紫色线带来可以复用的历史计算。 <a href="配图/18/fig07.svg" aria-label="查看图 07 的矢量原图" target="_blank" rel="noopener">查看原图 ↗</a></figcaption>
+    </figure>
+    <div class="cards">
+      <div class="card"><h3>第一轮，读完题选“红”</h3><p>按第一套分词表，原题有 39 个 token。读完这 39 个位置，选中“红”。每层缓存里有 39 个位置。</p></div>
+      <div class="card"><h3>第二轮，读入“红”选“色”</h3><p>只新送入“红”，复用前 39 个位置的键和值。现在每层缓存有 40 个位置，刚选出的“色”还没送进去。</p></div>
+    </div>
+    <p>这里按不加聊天模板的原题推演，每轮选一个 token，保留全部历史缓存。缓存省下了重复计算。“红”本身仍要经过全部层，模型参数也一直保持原样。</p>
+    <p><a class="deep" href="?view=deep#s7">对照每一轮的输入、输出和缓存长度 ↗</a><a class="md-source" href="{{MD_URL}}#s7">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="key-test" data-toc-group="试一试　换个条件再问">
+    <p class="kicker">带走一道小测试</p>
+    <h2>如果模型改口了，它学会了吗？</h2>
+    <p>你提醒一句“还没动手”，模型答对了。现在新开一段不带历史记录的对话，试试下面这组题。每题只改一个条件，先想好自己的答案。</p>
+    <details>
+      <summary>包裹原来在一楼。小陈打算把它搬到三楼，还没动手。一楼还有一把伞。包裹在哪层？</summary>
+      <p><strong>一楼。</strong> 目的地已经定了，搬运还没发生。</p>
+    </details>
+    <details>
+      <summary>包裹原来在一楼。小陈已经把它搬到三楼。一楼还有一把伞。包裹在哪层？</summary>
+      <p><strong>三楼。</strong> 最后出现的一楼是伞的位置。只看离问句最近的楼层就会答错。</p>
+    </details>
+    <p class="callout"><strong>一句提醒</strong>改变了模型眼前的线索。<strong>一次参数更新</strong>可能改变它以后怎么答。<strong>一份 KV 缓存</strong>让它少算已经处理过的上文。要验证模型真的有进步，拿训练前后两个版本做同一批没见过的题。</p>
+    <p>本文采用常见的纯文本自回归 Transformer 作示意。题目是构造的，分词计数来自本地运行，讲解用的概率和回答流程没有拿来评测具体模型。</p>
+    <p><a class="deep" href="?view=deep#s8">看成对验证题和复核方法 ↗</a><a class="md-source" href="{{MD_URL}}#s8">Markdown 对应段落</a></p>
+    <p><a href="?view=deep#reproduce">复算两套分词表的结果 ↗</a> · <a href="#key-story">回到开头</a></p>
+</section>
