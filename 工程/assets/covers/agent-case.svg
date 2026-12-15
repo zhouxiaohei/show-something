@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title desc" fill="none">
+  <title id="title">核对人物卡</title>
+  <desc id="desc">两张同名员工卡叠在一起。放大镜下的绿色勾号标出与部门名单相符的那一张。</desc>
+  <defs>
+    <radialGradient id="sky"><stop stop-color="#253f59"/><stop offset="1" stop-color="#0d1828"/></radialGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#284e62"/><stop offset="1" stop-color="#173149"/></linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#fff1c8"/><stop offset="1" stop-color="#e4a061"/></linearGradient>
+  </defs>
+  <rect width="800" height="460" fill="url(#sky)"/>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(248 54) rotate(9 172 110)">
+      <rect width="344" height="220" rx="26" fill="#362935" stroke="#df9697" stroke-width="5"/>
+      <circle cx="88" cy="88" r="34" fill="#ce8589"/>
+      <path d="M35 171a53 48 0 0 1 106 0Z" fill="#ce8589"/>
+      <path d="M164 73h83m-83 35h131m-131 35h100" stroke="#cc9194" stroke-width="11"/>
+      <path d="M279 30l27 27m0-27-27 27" stroke="#fba695" stroke-width="9"/>
+    </g>
+    <g transform="translate(140 140) rotate(-8 187 117)">
+      <rect y="14" width="374" height="234" rx="27" fill="#070e18" opacity=".6"/>
+      <rect width="374" height="234" rx="27" fill="url(#card)" stroke="#a0d7e2" stroke-width="6"/>
+      <circle cx="91" cy="90" r="36" fill="#a9e2db"/>
+      <path d="M33 185a58 52 0 0 1 116 0Z" fill="#a9e2db"/>
+      <path d="M181 71h112m-112 40h141m-141 40h74" stroke="#adcce0" stroke-width="13"/>
+      <path d="M183 196h6m17 0h19m17 0h6m17 0h27" stroke="#76abbe" stroke-width="8"/>
+    </g>
+    <path d="M550 320l90 83" stroke="#0b1623" stroke-width="47"/>
+    <path d="M550 320l90 83" stroke="url(#rim)" stroke-width="30"/>
+    <circle cx="486" cy="259" r="105" fill="#092332" stroke="#0b1623" stroke-width="12"/>
+    <circle cx="486" cy="259" r="95" fill="#18434f" stroke="url(#rim)" stroke-width="17"/>
+    <path d="M419 235q15-42 59-45" stroke="#b4dcd7" stroke-width="7"/>
+    <path d="M439 263l33 33 61-69" stroke="#94ecd0" stroke-width="18"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 680 348" width="1100" height="563" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">一次模型调用的三个检查点</title>
+  <desc id="desc">模型闸门的三个代价面对应三个坑和三个修法</desc>
+  <rect x="0" y="-4" width="680" height="348" fill="#f7fafb"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455f74"/>
+    </marker>
+    <marker id="arA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#235b98"/>
+    </marker>
+  </defs>
+  <!-- 左：输入 -->
+  <rect x="16" y="130" width="130" height="76" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="81" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#19384c">用户问题</text>
+  <text x="81" y="186" text-anchor="middle" font-size="12" fill="#455f74">+ 上下文 + 工具说明</text>
+  <line x1="146" y1="168" x2="208" y2="168" stroke="#455f74" marker-end="url(#ar)"/>
+  <!-- 中：闸门 -->
+  <rect x="210" y="112" width="150" height="112" rx="12" fill="#e1edf9" stroke="#235b98"/>
+  <text x="285" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#19384c">模型闸门</text>
+  <text x="285" y="176" text-anchor="middle" font-size="12" fill="#19384c">填参数 · 找事实</text>
+  <text x="285" y="198" text-anchor="middle" font-size="12" fill="#19384c">· 决定下一步</text>
+  <text x="285" y="216" text-anchor="middle" font-size="11" fill="#455f74">留意这三个环节</text>
+  <!-- 右：三个面 -->
+  <line x1="360" y1="140" x2="420" y2="72" stroke="#235b98" marker-end="url(#arA)"/>
+  <line x1="360" y1="168" x2="420" y2="168" stroke="#235b98" marker-end="url(#arA)"/>
+  <line x1="360" y1="196" x2="420" y2="262" stroke="#235b98" marker-end="url(#arA)"/>
+  <g font-size="12">
+    <rect x="424" y="34" width="240" height="76" rx="10" fill="#ffedeb" stroke="#a43730"/>
+    <text x="440" y="58" font-size="13" font-weight="700" fill="#19384c">输出会错</text>
+    <text x="440" y="78" fill="#19384c">参数是重新"默写"，不是引用</text>
+    <text x="440" y="98" font-weight="600" fill="#a43730">→ 确定规则交给代码</text>
+
+    <rect x="424" y="130" width="240" height="76" rx="10" fill="#fff2d9" stroke="#885412"/>
+    <text x="440" y="154" font-size="13" font-weight="700" fill="#19384c">输入会漏</text>
+    <text x="440" y="174" fill="#19384c">摘要可能漏掉回答所需的事实</text>
+    <text x="440" y="194" font-weight="600" fill="#885412">→ 事实随结果进上下文</text>
+
+    <rect x="424" y="226" width="240" height="76" rx="10" fill="#ddf4ed" stroke="#126454"/>
+    <text x="440" y="250" font-size="13" font-weight="700" fill="#19384c">推理与等待成本</text>
+    <text x="440" y="270" fill="#19384c">多一轮规划，多一次模型调用</text>
+    <text x="440" y="290" font-weight="600" fill="#126454">→ 批量任务给执行路径</text>
+  </g>
+  <text x="340" y="326" text-anchor="middle" font-size="12" fill="#455f74">查错人，先看参数。答不上，先看依据。跑得慢，先数模型往返。</text>
+</svg>

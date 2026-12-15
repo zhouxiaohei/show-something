@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 680 237" width="1100" height="383" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">从偶发查错到程序接管</title>
+  <desc id="desc">排查时间线：谜面、死胡同一、死胡同二、转折、修复</desc>
+  <rect x="0" y="-4" width="680" height="237" fill="#f7fafb"/>
+  <defs>
+    <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455f74"/>
+    </marker>
+  </defs>
+  <g font-size="12">
+    <rect x="12" y="40" width="118" height="96" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+    <text x="26" y="64" font-size="13" font-weight="700" fill="#19384c">① 谜面</text>
+    <text x="26" y="88" fill="#19384c">偶发：时对时错</text>
+    <text x="26" y="106" fill="#455f74">先排除超时、</text>
+    <text x="26" y="124" fill="#455f74">缓存和延迟</text>
+
+    <rect x="146" y="40" width="118" height="96" rx="10" fill="#ffedeb" stroke="#a43730"/>
+    <text x="160" y="64" font-size="13" font-weight="700" fill="#19384c">② 死胡同一</text>
+    <text x="160" y="88" fill="#19384c">改传姓名</text>
+    <text x="160" y="106" fill="#a43730">遇到同名员工</text>
+    <text x="160" y="124" fill="#455f74">失败换了形态</text>
+
+    <rect x="280" y="40" width="118" height="96" rx="10" fill="#ffedeb" stroke="#a43730"/>
+    <text x="294" y="64" font-size="13" font-weight="700" fill="#19384c">③ 死胡同二</text>
+    <text x="294" y="88" fill="#19384c">提示词要求核对</text>
+    <text x="294" y="106" fill="#a43730">时好时坏</text>
+    <text x="294" y="124" fill="#455f74">仍会抄错</text>
+
+    <rect x="414" y="40" width="118" height="96" rx="10" fill="#fff2d9" stroke="#885412"/>
+    <text x="428" y="64" font-size="13" font-weight="700" fill="#19384c">④ 转折</text>
+    <text x="428" y="88" fill="#19384c">找到重复步骤</text>
+    <text x="428" y="106" fill="#455f74">名单已有答案</text>
+    <text x="428" y="124" fill="#455f74">模型却要重填</text>
+
+    <rect x="548" y="40" width="120" height="96" rx="10" fill="#ddf4ed" stroke="#126454"/>
+    <text x="562" y="64" font-size="13" font-weight="700" fill="#19384c">⑤ 修复</text>
+    <text x="562" y="88" fill="#19384c">交给程序</text>
+    <text x="562" y="106" fill="#126454">程序取原始 ID</text>
+    <text x="562" y="124" fill="#455f74">+ 展示层兜底</text>
+  </g>
+  <line x1="130" y1="88" x2="144" y2="88" stroke="#455f74" marker-end="url(#ar2)"/>
+  <line x1="264" y1="88" x2="278" y2="88" stroke="#455f74" marker-end="url(#ar2)"/>
+  <line x1="398" y1="88" x2="412" y2="88" stroke="#455f74" marker-end="url(#ar2)"/>
+  <line x1="532" y1="88" x2="546" y2="88" stroke="#455f74" marker-end="url(#ar2)"/>
+  <text x="340" y="171" font-size="14" font-weight="650" text-anchor="middle" fill="#19384c">按姓名搜，可能选错人。让模型反复核对，仍可能写错 ID。</text>
+  <text x="340" y="202" font-size="13" font-weight="400" text-anchor="middle" fill="#455f74">两次尝试都保留了同一步，让模型重新填写名单里已有的信息。</text>
+</svg>

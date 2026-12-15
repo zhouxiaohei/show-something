@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 680 308" width="1100" height="498" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">同一份名单，两条查询路径</title>
+  <desc id="desc">模型默写链路可能出错，hook 引用链路原值传递</desc>
+  <rect x="0" y="-4" width="680" height="308" fill="#f7fafb"/>
+  <defs>
+    <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#455f74"/>
+    </marker>
+  </defs>
+  <!-- 上链：模型默写 -->
+  <rect x="16" y="34" width="128" height="54" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="80" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#19384c">部门名单</text>
+  <text x="80" y="76" text-anchor="middle" font-size="11" fill="#455f74">已确定负责人</text>
+  <rect x="216" y="24" width="220" height="74" rx="10" fill="#ffedeb" stroke="#a43730"/>
+  <text x="326" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#19384c">模型默写参数</text>
+  <text x="326" y="70" text-anchor="middle" font-size="11" fill="#19384c">抄错 ID 或选中同名员工</text>
+  <text x="326" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="#a43730">错误的 ID 也可能命中真实记录</text>
+  <rect x="508" y="34" width="150" height="54" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="583" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#19384c">人事详情</text>
+  <text x="583" y="76" text-anchor="middle" font-size="11" fill="#a43730">查无此人 或 查错人</text>
+  <line x1="144" y1="61" x2="214" y2="61" stroke="#455f74" marker-end="url(#ar3)"/>
+  <line x1="436" y1="61" x2="506" y2="61" stroke="#455f74" marker-end="url(#ar3)"/>
+  <text x="16" y="24" font-size="11" fill="#a43730" font-weight="700">旧路径 · 重新生成</text>
+  <!-- 下链：hook -->
+  <rect x="16" y="184" width="128" height="54" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="80" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#19384c">部门名单</text>
+  <text x="80" y="226" text-anchor="middle" font-size="11" fill="#455f74">同一份数据</text>
+  <rect x="216" y="174" width="220" height="74" rx="10" fill="#ddf4ed" stroke="#126454"/>
+  <text x="326" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#19384c">hook 取原始 ID</text>
+  <text x="326" y="220" text-anchor="middle" font-size="11" fill="#19384c">程序从结构化名单读原值</text>
+  <text x="326" y="238" text-anchor="middle" font-size="11" font-weight="700" fill="#126454">本地确定性路径，引用不重抄</text>
+  <rect x="508" y="184" width="150" height="54" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="583" y="208" text-anchor="middle" font-size="13" font-weight="600" fill="#19384c">人事详情</text>
+  <text x="583" y="226" text-anchor="middle" font-size="11" fill="#126454">沿用名单里的 ID</text>
+  <line x1="144" y1="211" x2="214" y2="211" stroke="#455f74" marker-end="url(#ar3)"/>
+  <line x1="436" y1="211" x2="506" y2="211" stroke="#455f74" marker-end="url(#ar3)"/>
+  <text x="16" y="174" font-size="11" fill="#126454" font-weight="700">新路径 · 直接引用</text>
+  <text x="340" y="282" text-anchor="middle" font-size="12" fill="#455f74">程序移除了模型转抄这一步。仍需核对上游名单、查询权限和返回身份。</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 680 354" width="1100" height="573" font-family="PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">查二十个人，怎样减少重复工作</title>
+  <desc id="desc">同轮提出独立调用可以减少模型往返，批量入口可以减少后端查询，自动合并能收集已发出的兼容单项请求。</desc>
+  <rect x="0" y="-4" width="680" height="354" fill="#f7fafb"/>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#455f74"/></marker></defs>
+  <text x="24" y="30" font-size="13" font-weight="650" text-anchor="start" fill="#455f74">原来的路径</text>
+  <text x="250" y="30" font-size="13" font-weight="650" text-anchor="start" fill="#455f74">可尝试的改法</text>
+  <text x="483" y="30" font-size="13" font-weight="650" text-anchor="start" fill="#455f74">验收时看什么</text>
+  <rect x="16" y="46" width="177" height="68" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="28" y="73" font-size="13" font-weight="650" text-anchor="start" fill="#19384c">查一个人，问一次模型</text>
+  <text x="28" y="95" font-size="12" font-weight="400" text-anchor="start" fill="#455f74">等模型决定下一步</text>
+  <path d="M195 80 L231 80" stroke="#455f74" stroke-width="1.4" marker-end="url(#arrow)" fill="none"/>
+  <rect x="235" y="46" width="195" height="68" rx="10" fill="#e1edf9" stroke="#235b98"/>
+  <text x="249" y="73" font-size="14" font-weight="650" text-anchor="start" fill="#235b98">同轮多调用</text>
+  <text x="249" y="95" font-size="12" font-weight="400" text-anchor="start" fill="#19384c">一次提出，限量并发</text>
+  <path d="M433 80 L465 80" stroke="#455f74" stroke-width="1.4" marker-end="url(#arrow)" fill="none"/>
+  <rect x="469" y="46" width="195" height="68" rx="10" fill="#ddf4ed" stroke="#126454"/>
+  <text x="482" y="73" font-size="13" font-weight="650" text-anchor="start" fill="#126454">模型往返与等待</text>
+  <text x="482" y="95" font-size="12" font-weight="400" text-anchor="start" fill="#19384c">工具调用数可能不变</text>
+  <rect x="16" y="134" width="177" height="68" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="28" y="161" font-size="13" font-weight="650" text-anchor="start" fill="#19384c">每个人单独取数</text>
+  <text x="28" y="183" font-size="12" font-weight="400" text-anchor="start" fill="#455f74">接口只收一个 ID</text>
+  <path d="M195 168 L231 168" stroke="#455f74" stroke-width="1.4" marker-end="url(#arrow)" fill="none"/>
+  <rect x="235" y="134" width="195" height="68" rx="10" fill="#e1edf9" stroke="#235b98"/>
+  <text x="249" y="161" font-size="14" font-weight="650" text-anchor="start" fill="#235b98">提供批量入口</text>
+  <text x="249" y="183" font-size="12" font-weight="400" text-anchor="start" fill="#19384c">后端按集合查询</text>
+  <path d="M433 168 L465 168" stroke="#455f74" stroke-width="1.4" marker-end="url(#arrow)" fill="none"/>
+  <rect x="469" y="134" width="195" height="68" rx="10" fill="#ddf4ed" stroke="#126454"/>
+  <text x="482" y="161" font-size="13" font-weight="650" text-anchor="start" fill="#126454">下游实际请求数</text>
+  <text x="482" y="183" font-size="12" font-weight="400" text-anchor="start" fill="#19384c">检查有没有在内部逐个查</text>
+  <rect x="16" y="222" width="177" height="68" rx="10" fill="#ffffff" stroke="#9ab1c1"/>
+  <text x="28" y="249" font-size="13" font-weight="650" text-anchor="start" fill="#19384c">已有多个单项请求</text>
+  <text x="28" y="271" font-size="12" font-weight="400" text-anchor="start" fill="#455f74">模型未选批量入口</text>
+  <path d="M195 256 L231 256" stroke="#455f74" stroke-width="1.4" marker-end="url(#arrow)" fill="none"/>
+  <rect x="235" y="222" width="195" height="68" rx="10" fill="#e1edf9" stroke="#235b98"/>
+  <text x="249" y="249" font-size="14" font-weight="650" text-anchor="start" fill="#235b98">自动合并</text>
+  <text x="249" y="271" font-size="12" font-weight="400" text-anchor="start" fill="#19384c">合并后按原请求分发</text>
+  <path d="M433 256 L465 256" stroke="#455f74" stroke-width="1.4" marker-end="url(#arrow)" fill="none"/>
+  <rect x="469" y="222" width="195" height="68" rx="10" fill="#ddf4ed" stroke="#126454"/>
+  <text x="482" y="249" font-size="13" font-weight="650" text-anchor="start" fill="#126454">脚本启动或下游往返</text>
+  <text x="482" y="271" font-size="12" font-weight="400" text-anchor="start" fill="#19384c">取决于在哪一步合并</text>
+  <text x="340" y="328" font-size="13" font-weight="400" text-anchor="middle" fill="#455f74">只合并权限、范围和口径一致的独立只读请求。存在依赖时，先等上一步返回。</text>
+</svg>

@@ -227,5 +227,18 @@
     "version": "0.1-review",
     "quick": "工程/scripts/articles/18-quick.html",
     "updated": "2026-12-14"
+  },
+  {
+    "n": "19",
+    "id": "show-19",
+    "title": "查错人、答不上、跑得慢：一次 Agent 实战复盘",
+    "markdown": "原文/查错人、答不上、跑得慢：一次Agent实战复盘.md",
+    "html": "阅读/讲解-19-Agent实战复盘.html",
+    "category": "编码实战和复盘",
+    "summary": "查市场部负责人，怎么拿到了另一个人的履历？顺着两次查询找出 ID 是在哪一步变的，再看助手为什么读不到卡片里的经历，查二十个人又为什么要等这么久。",
+    "dateNote": "多个真实工程问题经脱敏合成。排查方法来自实践，批量方案与等待窗口尚待实验。原稿 v0.4，2026 年 12 月 15 日收录。",
+    "version": "0.4-review",
+    "quick": "工程/scripts/articles/19-quick.html",
+    "updated": "2026-12-15"
   }
 ]

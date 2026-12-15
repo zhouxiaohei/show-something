@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="document-id" content="show-19"><meta name="document-version" content="0.4-review">
+<meta name="description" content="查市场部负责人，怎么拿到了另一个人的履历？顺着两次查询找出 ID 是在哪一步变的，再看助手为什么读不到卡片里的经历，查二十个人又为什么要等这么久。"><meta name="color-scheme" content="dark">
+<title>查错人、答不上、跑得慢：一次 Agent 实战复盘 · 铁甲依然在</title><link rel="icon" href="../工程/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../工程/assets/article.css"><script src="../工程/assets/article.js" defer></script></head>
+<body id="article-top" data-article="show-19">
+<a class="skip-link" href="#article-content">跳到正文</a>
+<header class="article-nav"><div class="article-shell"><a class="article-brand" href="../index.html"><img src="../工程/assets/mark.svg" width="29" height="29" alt=""><span>铁甲依然在</span></a><a href="../index.html#recommended">← 推荐阅读</a></div></header>
+<div class="article-shell article-heading"><p class="article-eyebrow">编码实战和复盘</p><h1>查错人、答不上、跑得慢：一次 Agent 实战复盘</h1><p class="article-summary">查市场部负责人，怎么拿到了另一个人的履历？顺着两次查询找出 ID 是在哪一步变的，再看助手为什么读不到卡片里的经历，查二十个人又为什么要等这么久。</p><div class="reader-tabs" aria-label="阅读方式"><a href="?view=quick#article-top" data-view-link="quick">图解讲解</a><a href="?view=deep#deep-overview" data-view-link="deep">完整深入版</a><a class="markdown-link" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md">Markdown 原文 ↗</a></div></div>
+<div class="article-shell article-layout"><aside class="article-toc"><details open><summary>阅读导航</summary><nav aria-label="本文目录"><a href="#case-answer">三种症状</a><a href="#gate">模型在哪一步介入</a><a href="#hunt">两条走不通的路</a><a href="#aha">默写与引用</a><a href="#verify-fix">修复后怎么验证</a><a href="#context">界面有数据却答不上</a><a href="#batch">批量任务怎样节省等待</a><a href="#counter">四个反直觉结论</a><a href="#checklist">评审三问与交互</a></nav></details><p>多个真实工程问题经脱敏合成。排查方法来自实践，批量方案与等待窗口尚待实验。原稿 v0.4，2026 年 12 月 15 日收录。</p></aside>
+<main id="article-content"><div class="quick-content"><link rel="stylesheet" href="../工程/assets/agent-case.css">
+<section class="content-section" id="case-answer" data-toc-group="三种症状">
+  <p class="kicker">企业知识助手 · 脱敏合成案例</p>
+  <h2>人事库两次都查成功了，为什么卡片上换了人？</h2>
+  <blockquote><p>“市场部负责人是谁？介绍一下这个人。”</p></blockquote>
+  <p>部门名单写着王伟。助手有时给出负责人的履历，有时却贴出另一位王伟的卡片。还有两件怪事。卡片明明列了项目经历，追问时它却只说“已在卡片中展示”。让它补齐项目组二十个人的履历，它又一个一个地查，等了几分钟还可能超时。</p>
+  <p>我们改了三轮参数和提示词。最有用的线索，藏在部门名单返回之后、人事查询发出之前。</p>
+  <p class="notice">本文把多个真实工程问题脱敏合成。排查方法和工程取舍来自作者实践，人物、系统、数据和部分时间线经过虚构与重组。文中算例只用于说明机制，批量方案的收益尚待实测。</p>
+  <p><a class="deep" href="?view=deep#deep-s0">从三个症状看问题背景 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#s0">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="gate" data-toc-group="模型在哪一步介入">
+  <h2>一道概率闸门，三个检查点</h2>
+  <p>工具调用时，模型提出要查什么、填哪些参数，程序执行后再把结果交给模型。每次把下一步交回模型，我们就要检查它收到了什么、写出了什么，还要等多久。文中把这种交接称作“过闸”。</p>
+  <figure>
+    <div class="figure-top"><span>图 01</span><b>一次交接里，哪些地方会出问题？</b></div>
+    <div class="diagram-scroll"><img src="配图/19/fig01.svg" alt="模型可能重写参数，工具摘要可能漏掉事实，反复规划会增加推理与等待成本。" width="1100" height="563" loading="eager" decoding="async"></div>
+    <figcaption>三条线是排查方向。它们可以同时出现，图中没有假设每一步的出错概率相同。 <a href="配图/19/fig01.svg" target="_blank" rel="noopener" aria-label="查看图 01 的矢量原图">查看原图 ↗</a></figcaption>
+  </figure>
+  <p><a class="deep" href="?view=deep#deep-s1">看偶发问题的三类排查线索 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#s1">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="hunt" data-toc-group="两条走不通的路">
+  <p class="kicker">查错人 · 先对齐记录</p>
+  <h2>同一个问题，哪一步先变了？</h2>
+  <p>部门名单里有负责人的员工编号（ID），完整履历要去人事库补查。我们先查了超时、缓存和数据同步延迟，没找到能解释这次错卡的证据。把两次调用并排放，差异才显出来。</p>
+  <div class="cards">
+    <div class="card"><h3>第一次 · 本人</h3><p>名单给出 <code>A-071</code>，模型填入 <code>A-071</code>。人事库查到了负责人。</p></div>
+    <div class="card"><h3>第二次 · 另一人</h3><p>名单仍是 <code>A-071</code>，查询参数却成了 <code>A-017</code>。这个编号恰好也有人用。</p></div>
+  </div>
+  <p class="source-note">构造示意。两个短编号用来演示第一次分歧，未引用生产日志。</p>
+  <p>长编号容易抄错，那就换成姓名试试。结果王伟有好几位。再要求模型“请仔细核对”，同一个问题仍然时对时错。</p>
+  <figure>
+    <div class="figure-top"><span>图 02</span><b>两次尝试之后，回头看那份名单</b></div>
+    <div class="diagram-scroll"><img src="配图/19/fig02.svg" alt="按姓名查遇到重名，反复提醒仍可能抄错，最后改用程序读取原始 ID。" width="1100" height="383" loading="lazy" decoding="async"></div>
+    <figcaption>两次尝试都在改模型怎么填参数。可部门名单已经确定了负责人，为什么还要重新选一次？ <a href="配图/19/fig02.svg" target="_blank" rel="noopener" aria-label="查看图 02 的矢量原图">查看原图 ↗</a></figcaption>
+  </figure>
+  <div class="simulator case-widget">
+    <h3>“偶尔”换算成每天有多少次？</h3>
+    <label for="errRate">假设出错率 <input type="range" id="errRate" min="0.5" max="20" step="0.5" value="1"><output for="errRate" id="errRateV">1%</output></label>
+    <label for="calls">日均调用量 <input type="range" id="calls" min="100" max="10000" step="100" value="1000"><output for="calls" id="callsV">1,000 次</output></label>
+    <p class="trace-verdict">长期平均每天预计出现 <output for="errRate calls" id="accidents1" aria-live="polite">10</output> 次错误结果。</p>
+    <p class="note">拖动滑块试算。假设各次调用可比、出错率稳定，期望值等于日均调用量乘以出错率。默认数字为示意，每天实际次数会波动。</p>
+  </div>
+  <p><a class="deep" href="?view=deep#deep-s3">看期望值的假设和四条复盘结论 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#s3">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="aha" data-toc-group="默写与引用">
+  <p class="kicker">查错人 · 改执行路径</p>
+  <h2>默写和引用，是两回事</h2>
+  <p>旧工具要求模型把长编号写进下一次查询。模型能看见那串字符，却仍有机会抄错。改动后，部门查询一返回，业务编排层的一段程序就直接取名单里的 ID 去查履历。这段自动运行的程序就是这里的 <strong>hook</strong>。</p>
+  <figure>
+    <div class="figure-top"><span>图 03</span><b>同一份名单，两条查询路径</b></div>
+    <div class="diagram-scroll"><img src="配图/19/fig03.svg" alt="上方由模型重新填写 ID，下方由工具后置处理器读取原始 ID，移除了主路径上的转抄。" width="1100" height="498" loading="lazy" decoding="async"></div>
+    <figcaption>对照中间的两格。程序只接管了身份传递。上游名单有误或人事接口超时，仍要另外处理。 <a href="配图/19/fig03.svg" target="_blank" rel="noopener" aria-label="查看图 03 的矢量原图">查看原图 ↗</a></figcaption>
+  </figure>
+  <p>问题还没完。模型仍可能按姓名多查一次。我们在展示层按名单 ID 过滤同名错卡。复查这种设计时，还要核对调用前的权限和返回的身份，防止旁路把另一人的经历带进回答。</p>
+  <p class="callout"><strong>为什么停在这一步？</strong> 我们也考虑过做一个“查询部门及负责人详情”的工具。那样能把查名单、补履历和核对身份放在一起，还可以收起多余的查询入口。当时取数逻辑分散在多个技能脚本里，改造要补一批服务接口。我们先在现有扩展里加了 hook，完整的任务工具仍是设计方向。</p>
+  <p><a class="deep" href="?view=deep#deep-carry">核对身份校验、旁路和架构取舍 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#carry">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="verify-fix" data-toc-group="修复后怎么验证">
+  <h2>提示词改了，和代码改了，怎么分别验收？</h2>
+  <p>如果改的是提示词，就固定任务和运行条件重复试，比较出错率。换成程序取值后，检查重点变成取的是哪条记录、哪些入口还能绕开校验，以及失败时系统会怎么做。</p>
+  <figure>
+    <div class="figure-top"><span>图 04</span><b>左边看错误率，右边看路径是否还存在</b></div>
+    <div class="diagram-scroll"><img src="配图/19/fig04.svg" alt="提示词修复需要重复样本，移除模型转抄后还需验证边界、集成和旁路。" width="1100" height="466" loading="lazy" decoding="async"></div>
+    <figcaption>左图的 5% 和 0.5% 是演算示意，本案例没有测得这组降幅。右图划掉的是模型重填 ID 的动作。 <a href="配图/19/fig04.svg" target="_blank" rel="noopener" aria-label="查看图 04 的矢量原图">查看原图 ↗</a></figcaption>
+  </figure>
+  <p>拿第二次查询做个反例。如果只比对查询参数和人事库返回的 ID，两边都是 A-017，检查照样通过。<strong>还得回到最初那份名单，核对 A-071。</strong></p>
+  <p><a class="deep" href="?view=deep#deep-verify">看两类修复各自需要的证据 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#verify">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="context" data-toc-group="界面有数据却答不上">
+  <p class="kicker">答不上 · 核对实际输入</p>
+  <h2>人物卡上明明写着项目经历</h2>
+  <p>用户追问“他做过什么项目”，助手却说“已在卡片中展示”。沿着工具输出往下查，原来同一份结果分了两路。界面拿到完整数据，模型只读到姓名、职务和一句展示提示。</p>
+  <figure>
+    <div class="figure-top"><span>图 05</span><b>一份结果，两位读者</b></div>
+    <div class="diagram-scroll"><img src="配图/19/fig05.svg" alt="前端读取完整经历，模型读取缺少经历的摘要。虚线指向需要补入回答依据的地方。" width="1100" height="401" loading="lazy" decoding="async"></div>
+    <figcaption>虚线表示修补方向。摘要应包含本次回答所需且允许使用的字段、口径和缺失项。 <a href="配图/19/fig05.svg" target="_blank" rel="noopener" aria-label="查看图 05 的矢量原图">查看原图 ↗</a></figcaption>
+  </figure>
+  <p>如果工具用法很长，可以按需读详细说明。至于这个人做过什么项目，回答前必须拿到实际记录。没有查到，就明确说缺什么。</p>
+  <p><a class="deep" href="?view=deep#deep-context">看如何区分漏掉事实和漏掉说明 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#context">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="batch" data-toc-group="批量任务怎样节省等待">
+  <p class="kicker">跑得慢 · 待实验方案</p>
+  <h2>二十个人的履历，要让模型想二十次吗？</h2>
+  <p>用户要一批卡片，原来的工具一次只查一个人。助手查一个、读结果、再决定查下一个。即使补了批量入口，模型也可能每次只传一个 ID。</p>
+  <figure>
+    <div class="figure-top"><span>图 06</span><b>同轮多调用、批量入口与自动合并</b></div>
+    <div class="diagram-scroll"><img src="配图/19/fig06.svg" alt="同轮提出调用可减少模型往返，批量查能减少后端请求，执行层还可合并已经发出的兼容请求。" width="1100" height="573" loading="lazy" decoding="async"></div>
+    <figcaption>模型一次提出多个调用，执行器才有机会并发。只合并权限、范围、口径一致的独立只读请求，结果要逐项返回。 <a href="配图/19/fig06.svg" target="_blank" rel="noopener" aria-label="查看图 06 的矢量原图">查看原图 ↗</a></figcaption>
+  </figure>
+  <p>合并发生在哪儿也有差别。派发前就合并，有机会少启动几次脚本。等请求到了后端再合并，脚本已经启动，能省的是后面的往返。</p>
+  <figure>
+    <div class="figure-top"><span>图 07</span><b>多等一会儿，能凑齐这批请求吗？</b></div>
+    <div class="diagram-scroll"><img src="配图/19/fig07.svg" alt="完整列表可以立即分组，独立请求可用短窗口收集，依赖上一项结果的调用还没有发出。" width="1100" height="527" loading="lazy" decoding="async"></div>
+    <figcaption>快递员在驿站多等一会儿，可以把刚到的包裹装上同一趟车。如果寄件人要等上一件签收才寄下一件，延长窗口只会让第一件更晚出发。 <a href="配图/19/fig07.svg" target="_blank" rel="noopener" aria-label="查看图 07 的矢量原图">查看原图 ↗</a></figcaption>
+  </figure>
+  <p class="source-note">50 毫秒和 1 秒是两个待实验初值。收集窗口会增加等待，实际效果取决于请求到达间隔、批大小和下游耗时。参见 <a href="https://github.com/graphql/dataloader#batch-scheduling">DataLoader 批量调度</a>。</p>
+  <p class="callout"><strong>先定用户要看什么。</strong> 如果要一次看全，就保留卡片必需字段，去掉用不到的重操作，再按表批量取数。如果只想先看名单，就可以等点开以后再补查。比较两套方案时，先核实身份、字段和逐项失败说明，再看用户等了多久。</p>
+  <p><a class="deep" href="?view=deep#deep-batch">对照三种改法各自能节省什么 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#batch">Markdown 对应段落</a></p>
+  <p><a class="deep" href="?view=deep#deep-window">查看等待窗口与四组对照实验设计 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#window">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="counter" data-toc-group="四个反直觉结论">
+  <h2>四个反直觉结论</h2>
+  <ol>
+    <li><strong>“偶尔”要放回调用量里看。</strong> 在上面的假设下，1% 乘以每天 1,000 次调用，长期平均每天约有 10 次错误结果。</li>
+    <li><strong>修好主路径，再问一句“旁路呢？”</strong> 按姓名补查的结果可能从别的入口进入回答。</li>
+    <li><strong>查错人也能返回成功。</strong> 接口找到了这条记录，业务上还要确认它属于用户要找的那个人。</li>
+    <li><strong>偶发问题可能有多种成因。</strong> 比较模型的实际输入和输出，同时检查版本、系统状态和执行时序。</li>
+  </ol>
+  <p><a class="deep" href="?view=deep#deep-s3">回看四条结论的适用条件 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#s3">Markdown 对应段落</a></p>
+</section>
+
+<section class="content-section" id="checklist" data-toc-group="评审三问与交互">
+  <h2>评审自己的系统时，先问三句</h2>
+  <p>如果工具说明要求“从上一步结果取出某个值再查询”，下游又会对错误输入返回成功，值得沿这段交接查一遍。尤其当修复记录里只改过提示词时，要看有没有验证过剩余的风险。</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>评审三问</th><th>现场检查</th></tr></thead>
+    <tbody>
+      <tr><td>值需要理解，还是原样传递？</td><td>意图和优先级可以由模型识别。高风险 ID、主键、金额和坐标优先从权威记录取原值。</td></tr>
+      <tr><td>回答需要的事实进上下文了吗？</td><td>对照界面上的记录和模型实际收到的字段，检查口径与缺失项。</td></tr>
+      <tr><td>已经确定的执行还需要反复规划吗？</td><td>识别独立的动作，检查并发、批量入口和自动合并分别能解决哪段等待。</td></tr>
+    </tbody>
+  </table></div>
+  <div class="simulator case-widget">
+    <h3>选一个症状，看看怎么修、怎么验</h3>
+    <label for="d1">① 遇到了什么问题？
+      <select id="d1"><option value="">请选择</option><option value="out">查错人或填错参数</option><option value="in">有记录却答不上</option><option value="cost">批量任务跑得慢</option></select>
+    </label>
+    <label id="q2row" for="d2" hidden>② 这个值从哪里来？
+      <select id="d2"><option value="">请选择</option><option value="gen">理解用户表达后得出</option><option value="carry">已有记录，需要原样传递</option></select>
+    </label>
+    <label id="q3row" for="d3" hidden>③ 这条约束能容忍偶尔漏一次吗？
+      <select id="d3"><option value="">请选择</option><option value="ok">能，例如草稿措辞</option><option value="no">不能，例如关键操作</option></select>
+    </label>
+    <p class="trace-verdict" id="dresult" aria-live="polite">请先选择遇到的问题。</p>
+  </div>
+  <p class="closing">让模型理解目标，让代码执行已经确定的步骤，把回答需要的事实交给模型。一次查错人的经历，最后改变了我们看待每次交接的方式。</p>
+  <p><a class="deep" href="?view=deep#deep-s4">查阅完整的评审清单 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#s4">Markdown 对应段落</a></p>
+  <p class="source-note">站内延伸阅读　<a href="讲解-04-提示词与代码边界.html#ar-params">参数分型</a> · <a href="讲解-07-文档可测试化.html#dk-views">从资料到上下文</a> · <a href="讲解-05-为什么最好用的是%20Claude%20Code.html#cc-frame">Claude Code 与协作可靠性</a> · <a href="讲解-08-Agent评测闭环.html">Agent 评测闭环</a></p>
+  <p><a class="deep" href="?view=deep#deep-s5">查看案例边界与延伸依据 ↗</a> <a class="md-source" href="../%E5%8E%9F%E6%96%87/%E6%9F%A5%E9%94%99%E4%BA%BA%E3%80%81%E7%AD%94%E4%B8%8D%E4%B8%8A%E3%80%81%E8%B7%91%E5%BE%97%E6%85%A2%EF%BC%9A%E4%B8%80%E6%AC%A1Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.md#s5">Markdown 对应段落</a></p>
+</section>
+<script src="../工程/assets/agent-case.js" defer></script>
+</div><details class="deep-pane" id="deep-article"><summary>展开完整深入版</summary><article class="deep-content"><!-- document-id: show-19 -->
+<!-- document-version: 0.4-review -->
+<p><a id="deep-overview"></a></p>
+<h1>查错人、答不上、跑得慢：一次 Agent 实战复盘</h1>
+<p><a href="%E8%AE%B2%E8%A7%A3-19-Agent%E5%AE%9E%E6%88%98%E5%A4%8D%E7%9B%98.html">图解讲解</a> · <a href="../index.html">返回首页</a></p>
+<blockquote>
+<p><strong>当架构把填参数、找事实和决定下一步交给模型接力时，每个介入点都要过&quot;模型&quot;这道概率闸门。它有三个代价：输出可能错、输入可能漏、每次介入都有推理与等待成本。对应的三条原则是：确定规则交给代码，事实随结果进上下文，批量任务给执行路径。</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>素材边界</strong>：本文基于多个真实工程问题脱敏合成。排查方法和工程取舍来自作者实践；人物、系统、数据及部分时间线经过虚构与重组，不对应一次完整的单一事故。</p>
+<p><strong>阅读说明</strong>：<code>[脱敏合成案例]</code> 用于主线人物、系统与时间线；<code>[实践观察]</code> 用于排查方法和工程取舍；<code>[机制示意]</code> 用于简化算式和图中演算；<code>[待实验]</code> 用于尚未做线上测量的窗口与收益。</p>
+</blockquote>
+<p><a id="deep-s0"></a></p>
+<h2>引子：三个症状，一句话答案</h2>
+<p><strong>[脱敏合成案例]</strong> 这个 bug，我们改了三轮参数和提示词，最后发现问题是我们一直在让模型做一件它不适合独自承担的事——<strong>传递高风险值</strong>。</p>
+<p>背景先交代三十秒：我们给公司做了一个「企业知识助手」，员工用自然语言查部门、查人、查履历，它调用内部工具回答问题、生成卡片。所谓<strong>工具调用</strong>，是模型决定调哪个工具、填什么参数，程序去执行，再把结果交回给它——听起来和普通函数调用差不多，差异全部藏在后面。</p>
+<p>上线之后，问题集中在三个看起来毫不相关的地方：</p>
+<p><strong>症状一：同一个问题，有时查对，有时查错人。</strong> 问&quot;市场部负责人是谁，介绍下这个人&quot;，卡片有时是正确的人，有时是另一个同名员工，有时干脆查无此人。重问一次，结果就变。数据库日志一切正常。</p>
+<p><strong>症状二：界面有数据，模型却答不上。</strong> 人物卡把工作经历、教育经历展示得清清楚楚，用户追问&quot;他具体做过什么项目&quot;，模型只会说&quot;已在卡片中展示&quot;。</p>
+<p><strong>症状三：一批人要补详情，它一个一个查。</strong> 让助手补齐一个项目组二十个人的履历卡，它发起了二十多次工具调用，几分钟过去，还可能中途超时。</p>
+<p>三个症状八竿子打不着？排查完发现它们同源。一句话答案：</p>
+<blockquote>
+<p><strong>Agent 不是一次函数调用。当填参数、找事实和决定下一步都交给模型接力时，每个模型介入点都会带来三类代价：输出可能错，输入可能漏，每次介入都有推理和等待成本。</strong></p>
+</blockquote>
+<ul>
+<li><strong>输出会错</strong>：模型生成参数是重新&quot;默写&quot;一遍，不是引用变量——默写就可能错；</li>
+<li><strong>输入会漏</strong>：模型只能依据进入上下文的内容推理，没进来的等于不存在；</li>
+<li><strong>每次有推理与等待成本</strong>：每回一次模型，都付一次推理开销和等待时间。</li>
+</ul>
+<p>三个坑，正好各踩一面。下面先讲主线——第一个坑的完整排查，包括两次走错的路。死胡同里学到的东西，往往比修法本身多。</p>
+<p><a id="deep-s1"></a></p>
+<h2>主线：一个偶发 bug 的完整排查</h2>
+<blockquote>
+<p><strong>[机制示意]</strong> “概率闸门”是定位风险的概念框架，不代表所有模型介入共享同一个失败概率。</p>
+</blockquote>
+<h3>谜面：同一个问题，为什么时对时错</h3>
+<p>场景：部门详情里有负责人名单——姓名、职务、员工 ID 都有，但没有完整履历；要出人物卡，得拿这个人的标识再去人事库补查一次。</p>
+<p>最初的实现让模型自己完成这段接力：从名单里拿 ID，接着调用人物查询。上线后开始出现偶发失败：详情偶尔查不到，重问一次又好了。</p>
+<p>排查的第一直觉往往是环境问题：超时？缓存？主从延迟？都对不上。最后对齐工具调用日志才发现，<strong>变的是模型这次实际发出的查询参数</strong>——同一个用户问题，有时是正确的 ID，有时是抄错了某几位的长串字符。</p>
+<p>这里把排查偶发的第一课先讲掉：<strong>&quot;偶现&quot;不是一种根因，先对齐证据、再分类变化。</strong> 方法是把&quot;同一次用户问题&quot;在不同时间的实际执行并排对齐：模型提出了哪些工具调用、参数是什么、返回了什么。<strong>[实践观察]</strong> 我会从三个方面查起。它们可能同时出现。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>哪种东西在变</th>
+<th>典型表现</th>
+<th>排查抓手</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型的决定或输出变了</td>
+<td>换查法、抄错 ID、数字变字符串</td>
+<td>比较实际调用与原始返回，核对输入输出约束</td>
+</tr>
+<tr>
+<td>模型看到的内容或系统状态变了</td>
+<td>历史被复用、登录态过期、版本不同</td>
+<td>比较完整上下文、鉴权与实际运行版本</td>
+</tr>
+<tr>
+<td>执行耗时与结果顺序变了</td>
+<td>跨过超时、异步结果晚到</td>
+<td>比较阶段耗时、剩余预算与事件归属</td>
+</tr>
+</tbody></table></div>
+<p>排查时，把同一问题的两次执行并排放。除了请求标识，还要核对模型和工具版本、实际上下文、权限范围、调用参数、返回身份、各阶段耗时和最终展示结果。涉及人员信息时，只保留排查所需的脱敏字段。</p>
+<p><strong>[机制示意]</strong> 假设两次拿到的负责人都是 A，下面用短编号代替真实 ID。表中记录仅用于演示对照方法。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>请求</th>
+<th>名单里的负责人 ID</th>
+<th>人事查询入参</th>
+<th>接口结果</th>
+<th>展示结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>A-071</td>
+<td>A-071</td>
+<td>成功，返回 A-071</td>
+<td>负责人 A</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>A-071</td>
+<td>A-017</td>
+<td>成功，返回 A-017</td>
+<td>另一名员工</td>
+</tr>
+</tbody></table></div>
+<p>两次查询都成功。沿着乙往回看，<strong>第一次不一致发生在名单和查询入参之间</strong>。再对照模型原始输出和程序实际发出的请求，才能区分是哪一步改了值。</p>
+<h3>死胡同一：把 ID 换成姓名</h3>
+<p>诊断很自然：抄错长 ID 是&quot;转写&quot;问题，那就换一个好转写的——名单里现成有姓名。听起来对症，改完上线：错是少了，但换了形态——<strong>撞同名</strong>。公司里叫&quot;王伟&quot;的有七八个，模型按姓名搜索，有时选中目标，有时查到另一个王伟，甚至同屏出两张同名卡。</p>
+<p>这次失败事后看非常有价值：它证明问题不在&quot;哪个参数更好抄&quot;，而在更深一层。但当时的反应和大多数人一样——继续在参数上找原因，然后加提示词。</p>
+<h3>死胡同二：提示词写&quot;请仔细核对&quot;</h3>
+<p>参数和提示词都调过几轮：要求逐字核对、要求优先使用编号、给出正反示例。<strong>时好时坏，始终不稳定。</strong></p>
+<p>提示词可以降低转抄出错的概率，却没有强制校验下一次传出的 ID。要估算这种“偶尔”有多大影响，还得看每天有多少次类似调用。</p>
+<p>更麻烦的是，对话变长、工具和约束增多后，某条提示可能更容易被忽略；具体程度会随模型、工具说明和上下文组织变化。判断一条约束靠不靠得住，可以看它是顺水还是逆水：<strong>顺着模型常见行为的约束</strong>（&quot;先给结论，再解释原因&quot;）通常更容易遵守；<strong>要求模型持续做精确搬运的约束</strong>（&quot;请务必逐字核对这个三十二位 ID&quot;）不应作为关键路径的唯一保障，换模型版本后也需要重新验证。</p>
+<p><a id="deep-carry"></a></p>
+<h3>转折：把&quot;传递&quot;和&quot;重新生成&quot;分开看</h3>
+<p>转机来自一个朴素的对比：<strong>程序可以直接读取上一步返回的字段。在这条旧链路上，模型要把 ID 重新“默写”进工具参数。</strong></p>
+<p>默写就可能错，选择就可能偏。值得把这件事再往机制上钉一下：<strong>值出现在上下文里，不等于模型能&quot;引用&quot;它。</strong> 在这个实现里，工具只接受 ID 字面值，模型得重新输出这串字符，输出就可能变。这就是为什么&quot;ID 明明就在名单里&quot;救不了它：看得到，和搬得对，是两回事。现在把两条死路放在一起看——它们其实是同一种病：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>值的性质</th>
+<th>死法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>传 ID</td>
+<td>唯一，但要模型抄</td>
+<td>抄错几位，查无此人</td>
+</tr>
+<tr>
+<td>传姓名</td>
+<td>好抄，但不唯一</td>
+<td>撞同名，查错人</td>
+</tr>
+</tbody></table></div>
+<p>两种方案都保留了同一个环节：<strong>名单已经确定了负责人是谁，下一步却仍让模型重新填一遍参数，甚至重新搜索、重新选人。</strong> 用站内理论文的话说：名单里的 ID 是高风险“搬运型参数”——它不需要理解，只需要原样搬运；这类值应优先由程序引用原值。</p>
+<h3>修复：让程序从名单读取原始 ID</h3>
+<p>我们在业务编排层加了一个工具后置处理器，下面简称 <strong>hook</strong>。部门查询一返回，这段程序就从结构化名单读取负责人的原始 ID，调人事库补详情，再组装人物卡。</p>
+<p><img src="%E9%85%8D%E5%9B%BE/19/fig03.svg" alt="部门名单到人事详情的两条路径。旧路径由模型重新填写 ID，修复后程序直接读取原始 ID。"></p>
+<p>模型在旁边仍可能按姓名自作主张补查，所以展示层还按名单的权威 ID 过滤同名错卡——这是兜底，不是主力。</p>
+<p><strong>这个 hook 只移除了主路径上的模型转抄。</strong> 它依赖上游名单正确，人事服务也仍可能超时。</p>
+<p><strong>建议的验收条件</strong>包括以下四项，供类似系统复查。</p>
+<ul>
+<li>以名单中的权威 ID 为准，同时核对查询入参和返回记录。只核对后两者，表中请求乙也能通过。</li>
+<li>无匹配、重复匹配或超时时，分别说明发生了什么。</li>
+<li>查询前核对用户权限和租户范围。展示层过滤只能挡住错卡，不能撤回已经读到的数据。</li>
+<li>姓名补查等旁路也要经过同一套校验，避免错误结果进入回答或人物卡。</li>
+</ul>
+<h3>复盘：把触发条件和放大条件分开</h3>
+<p>偶发问题的复盘，值得把两层分开写清楚：</p>
+<ul>
+<li><strong>触发条件</strong>：模型默写长 ID 可能出错、按姓名选人可能撞名。这类风险<strong>无法仅靠提示词根除</strong>——所以修法不是让模型更认真地搬，而是让它够不着关键路径。</li>
+<li><strong>放大条件</strong>：把一个已经确定的数据关联拆成多轮模型接力，给了触发反复上场的机会；更隐蔽的是，选错候选人或搬错一条现成 ID 后，下游接口仍可能正常返回另一个人的卡，<strong>错误没有任何信号</strong>。最可怕的不是失败，而是&quot;成功地错了&quot;。</li>
+</ul>
+<p>只修触发，下一个类似 bug 还会来；把放大条件拆掉——固定关联进代码、关键步骤可校验——才能让这条已知失败路径退出关键链路。</p>
+<p><a id="deep-verify"></a></p>
+<h3>修复的类型，决定验证的方式</h3>
+<p>为什么提示词改了几轮都&quot;时好时坏&quot;，而 hook 可以让&quot;模型转抄&quot;不再出现在该路径上？因为两种修复改变的对象不同，验证重心也不同：</p>
+<ul>
+<li><strong>加权型修复</strong>（提示词、示例、正反样例）：改变的是<strong>概率分布</strong>。例如把出错率从 5% 压到 0.5%——这里的数字只是机制示意，不是本案例实测。这类改动需要<strong>统计验证</strong>：在固定条件下重复运行，才能区分&quot;真降了&quot;和&quot;这组样本运气好&quot;。</li>
+<li><strong>路径消除型修复</strong>（代码路径、校验、状态机）：改变的是<strong>状态转移</strong>——在设计成立且没有可绕过旁路的前提下，被移除的&quot;模型转抄&quot;不再参与这条路径。它不需要用大量随机样本证明&quot;模型少错了&quot;，但仍需要用边界用例、集成测试和旁路检查验证 hook 的读取、匹配与调用；是否灰度和观测则按发布风险决定。</li>
+</ul>
+<p>两类修复最常被混着对待：给加权型修复&quot;改完就好了&quot;的信心，或者把&quot;移除一个概率环节&quot;误解成&quot;整个系统已经无需回归与观测&quot;，都是错配。判断标准是：<strong>这次修复改变的是概率分布，还是状态转移？</strong> 前者重在重复样本与不确定性，后者重在路径覆盖、边界和集成正确性。</p>
+<h3>更好的架构，和它没被执行的原因</h3>
+<p>顺着 hook 再往上想一层，理想的终态其实是一个<strong>任务工具</strong>：「查询部门及负责人详情」，一个工具内部由代码完成查名册、匹配负责人、取原始 ID、补详情、校验身份；模型只负责理解&quot;用户想查哪个部门&quot;、在有歧义时追问，最后解释结果。如果同时收起这项任务中多余的姓名查询入口，模型就无法从那里绕行。</p>
+<p>我们评估过，没有执行。当时这个系统的取数能力大量封装在 skill 脚本里，业务服务接口不成体系——整体改造等于抽取业务逻辑、补服务接口、定契约、调整调用链，成本远大于修一个 bug。所以落地的是现有扩展里的 hook，任务工具和服务化列为方向。</p>
+<p>这条取舍本身值得记下来：<strong>理想架构要和改造成本一起权衡。</strong> 画出完美结构图不难，难的是判断&quot;这次走到哪一步&quot;——hook 是现有边界内能落地的那一步，它消灭了最疼的那段接力，同时不关闭通向终态的路。工程判断的成熟标志，不是每次都直接盖终态大楼，而是每一步都在通向终态的方向上。</p>
+<p><a id="deep-s2"></a></p>
+<h2>闸门的另外两面</h2>
+<p>主线讲完的是输出面。同一道闸门，还有两个面。</p>
+<pre><code class="language-text">              ┌─ 输出会错 ──→ 确定规则交给代码（主线案例）
+一次过闸 ─────┼─ 输入会漏 ──→ 事实随结果进上下文（案例二）
+              └─ 每次有推理与等待成本 ──→ 批量任务给执行路径（案例三）
+</code></pre>
+<p><a id="deep-context"></a></p>
+<h3>输入面：没进上下文的，等于不存在</h3>
+<p>回到症状二。人物卡把经历展示得完整，追问时模型却说&quot;已在卡片中展示&quot;。</p>
+<p>追到执行链上才发现，工具输出是<strong>一份两路</strong>的：结构化 JSON 给前端画卡片，文字摘要给模型组织回答。旧摘要只留了姓名职务加一句&quot;卡片已展示&quot;——实质经历根本没进模型的上下文。</p>
+<p>这次和主线案例不同：不是&quot;生成错了&quot;，而是&quot;生成的时候，依据就没给&quot;。在这条链路里，模型只能读到“卡片已展示”。即使它猜出一个项目名，也没有这次查询的依据。推理能力再强，也读不到没进上下文的事实。</p>
+<p>修补很朴素：把回答所需的真实字段补进摘要，缺失的如实说&quot;未查到&quot;。但这个坑值得单独记一笔，因为它太反直觉了：<strong>工具查到了、界面展示了，都不代表模型拿到了回答依据。</strong> 排查时要分开检查两件事——界面看到了什么，模型收到了什么。</p>
+<p>顺着这个发现再往前一步：案例暴露的是&quot;漏事实&quot;，同族还有另一种病叫&quot;漏说明&quot;——重要的限制埋在长说明里，模型调用时漏掉了它。两件事要分开设计。<strong>说明按需进入</strong>：简短描述帮模型选对这个能力；核心正文讲流程、参数和限制；少用的分支和示例放引用文件，按需再读——拆分围绕连贯的用户任务，不按文件长度机械切碎。<strong>事实随结果进入</strong>：本次回答需要的数据、口径和缺失项，随工具结果一起返回，这一份在回答前需要到位——它是这次回答的依据。两种病，两种药，别混。</p>
+<blockquote>
+<p><strong>理论锚点</strong>：让&quot;人和模型都能持续有效使用一套文档&quot;的完整设计，见《文档明明写了，Agent 为什么还是答错》；本文只取&quot;事实要随结果进上下文&quot;这一个点。</p>
+</blockquote>
+<p><a id="deep-batch"></a></p>
+<h3>成本面：每一次过闸都有代价</h3>
+<p>症状三的本质：任务是一批，动作却只有一个。&quot;补齐二十个人的履历卡&quot;——工具只教了&quot;给一个 ID，查一个人&quot;，skill 说明还要求继续补全。模型于是不断重复：想一步、查一个、读结果、再想一步。每回一次模型就是过一次闸，都会增加推理开销和等待时间；这时候在提示词里写&quot;请少调用几次&quot;没有用——<strong>它没有替代路径</strong>。</p>
+<p>就算后来补了批量接口、提示&quot;优先批量&quot;，模型仍可能逐个调用，甚至给批量接口一次只传一个 ID。<strong>有批量能力，不等于每次都按批量执行。</strong></p>
+<p><strong>模型识别目标和依赖关系，代码确认身份、权限与执行范围。</strong> 接下来分三层看，哪些操作能少等模型做一次决定，哪些操作可以少跑几趟下游。</p>
+<p><strong>第一层：一次响应提出多个独立调用。</strong> 如果 A、B、C 的参数都已知道、查询互不依赖，引导模型在一次响应里一起提出，执行器按并发上限同时跑。省的是来回规划模型的轮次和等待。</p>
+<pre><code class="language-text">逐次：模型→查A→模型→查B→模型→查C→模型总结
+成组：模型→提出A、B、C→并发执行→模型总结
+</code></pre>
+<p>前提要守住：<strong>依赖别人的必须等。</strong> 必须看完 A 才能决定要不要查 B，这段判断就保留，别提前猜参数。还要分清&quot;模型一次提出了多个&quot;和&quot;底层真的并发了&quot;——后者要靠执行器，不是靠模型的姿态。</p>
+<p><strong>第二层：给批量入口，并说清边界。</strong> 工具同时提供批量和单项入口，skill 说明写清楚：同类多对象优先批量、最多多少项、怎么核对身份、部分失败怎么报告。底层要真正按集合取数——一批 ID 按表一次查回来再组装。<strong>批量入口内部还在逐个请求旧接口，只是收拢了入口、没减少下游工作</strong>，这种假批量要识别出来。</p>
+<p><strong>第三层：兼容的单项请求自动合并。</strong> 就算模型没选批量入口、一次提了三个单项调用，执行层也可以把这些已经发出的同类请求合成一批，执行完再给每个原调用返回对应结果——相当于散客拼车。合并只对用户权限、请求范围、查询口径都一致的独立只读操作开放，不改变模型选定的目标。</p>
+<p>三层合起来：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>管什么</th>
+<th>对应的坑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同轮多调用</td>
+<td>执行器能不能一起跑</td>
+<td>来回过闸的轮次开销</td>
+</tr>
+<tr>
+<td>批量入口</td>
+<td>工具能不能接一组</td>
+<td>下游请求随人数重复增长</td>
+</tr>
+<tr>
+<td>单项自动合并</td>
+<td>模型没选批量也有兜底</td>
+<td>有能力不等于会按能力执行</td>
+</tr>
+</tbody></table></div>
+<p>验收时分别看模型轮次、用户等待和下游重复请求。批量入口和自动合并都可能减少下游往返，实际收益取决于有多少请求可以成组。合并的位置决定省什么：派发前合并省脚本启动，到后端合并只能省下游往返；还要注意执行限流——晚启动的请求，窗口开得再大也收不齐。</p>
+<p><a id="deep-window"></a></p>
+<p><strong>[待实验] 合并等多久？</strong> 先建立一个认知：<strong>等待窗口只能收集&quot;已经发出&quot;的请求，等不来模型还没提出的下一步。</strong> 用快递员类比：他在驿站多等两分钟能把刚到的包裹装上同一趟车，但等不来还在客户手里没寄出的包裹。在本文的构造方案里，50 毫秒和 1 秒只是<strong>待实验的初值</strong>，不是通用推荐；实际取值要联合请求到达间隔、批大小、下游往返和用户等待评估。这套机制可参考 <a href="https://github.com/graphql/dataloader#batch-scheduling">DataLoader 的批量调度</a>，它也明确说了：延长收集窗口，增加的是延迟。</p>
+<p><strong>先定终态，再谈省。</strong> 批量场景先出轻量名单，还是一次给全？轻量名单快，但用户要&quot;和单张卡一样全&quot;时就得先名单、再补字段、再补交互，来回返工；复用单人完整查询，单次正确，乘上人数整轮成本被放大。我们的路线是折中：保住卡片必需字段，删掉卡片用不到的重操作，再按表批量取数。这个决策没有标准答案，取决于终态是&quot;先看名单再点开&quot;还是&quot;一次看全&quot;——动手前问清，比任何优化都省。</p>
+<p><strong>验收别只看调用数。</strong> 把必要查询删掉，调用数也会变小，但任务没完成。要同时检查：结果是否完整、身份是否正确、部分失败是否逐项说清、用户实际等待是否缩短。效率判断最终回到交付目标：哪些必须给齐、哪些允许晚到，先定这个，再谈省。</p>
+<p><strong>[待实验] 怎么比较这三种改动？</strong> 先固定人员名单、卡片必需字段、权限、模型版本和并发上限。用相同任务重复跑，每组都核对身份、字段完整率和部分失败的逐项报告。下面是实验设计，尚无线上收益数据。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>对照方案</th>
+<th>重点记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>逐次查单人</td>
+<td>模型轮次、工具调用数、下游请求数、token 用量和端到端耗时</td>
+</tr>
+<tr>
+<td>同轮多调用</td>
+<td>分开记录模型轮次和实际并发度，比较等待时间</td>
+</tr>
+<tr>
+<td>对同一组人用批量入口</td>
+<td>核对后端实际取数次数和下游每秒请求数，确认是否按集合查询</td>
+</tr>
+<tr>
+<td>对同一批已发出的单项请求开启合并</td>
+<td>对照关闭合并的情况，记录到达间隔、合并批大小和新增等待</td>
+</tr>
+</tbody></table></div>
+<p>每组报告耗时中位数和第 95 百分位，避免平均值掩盖少数很慢的请求。只在同样完成任务的前提下比较速度。</p>
+<p><a id="deep-s3"></a></p>
+<h2>四个反直觉结论</h2>
+<p>把散在各节的反直觉判断集中放一次——清单是给执行用的，反直觉结论才是给决策用的：</p>
+<ol>
+<li><strong>[机制示意] 「偶尔」是设计视角的错觉。</strong> 在出错概率稳定、调用可比的简化假设下，1% 乘上每天 1000 次调用，长期期望约为每天 10 次错误结果。设计者看的是概率，用户经历的是次数——两个口径应一起看。</li>
+<li><strong>Agent 的修复常常需要补一层防线。</strong> hook 上线后，模型按姓名旁路查询的行为仍可能存在——不能只靠提示词保证它不做多余的事，还要让旁路没必要、不可执行或不会穿透出口。所以修复后要追问一句：&quot;旁路呢？&quot;</li>
+<li><strong>错误没有信号，比报错更危险。</strong> 抄错的 ID 命中另一个真实员工时，人事库安静地返回那个人的卡。报错会让人去修，无声的错会让错误继续流通——下游接口的&quot;成功&quot;，不是你的&quot;正确&quot;。</li>
+<li><strong>偶发不只是环境病。</strong> Agent 系统既可能受超时、缓存、竞态和配置漂移影响，也可能因模型决定或它看到的内容变化而波动。正确做法是对齐同一请求的输入、工具调用、运行版本和执行时序，而不是先换模型或只查环境。</li>
+</ol>
+<p><a id="deep-s4"></a></p>
+<h2>收口：先查味道，再过三问</h2>
+<p>对照自己的系统，先找危险信号——它们出现，就意味着同类 bug 正在孕育：</p>
+<ul>
+<li>说明文档或提示词里出现&quot;<strong>从上一步结果中取出 XX，再去查询</strong>&quot;这类字样——模型在承担搬运工作；</li>
+<li>链路里存在<strong>对错误输入照样返回成功</strong>的下游接口——错误没有信号；</li>
+<li>某类 bug 的修复记录里<strong>只有提示词</strong>——一直在加权，从未消除；</li>
+<li>偶发问题被归档为&quot;偶尔出现&quot;，<strong>没人算过期望事故数</strong>。</li>
+</ul>
+<p>然后过三问检查清单：</p>
+<ol>
+<li><strong>这个值是理解出来的，还是搬运的？</strong> 理解型（城市、优先级、意图）可交给模型；高风险的搬运型值（ID、主键、坐标、金额）优先由程序引用原值，消除本地路径上的模型转抄错误。</li>
+<li><strong>回答需要的事实，进上下文了吗？</strong> 界面展示 ≠ 模型收到。工具返回里要有回答所需的字段、计算口径和缺失项说明，缺什么如实说。</li>
+<li><strong>已经确定的执行，必须一次次过闸吗？</strong> 独立的批量动作给执行路径：同轮多调用、批量入口、自动合并，三层各管一段。</li>
+</ol>
+<p>三个坑、三条判断，最后压成一句话：<strong>模型负责理解和判断，代码负责确定和执行，上下文负责喂饱依据——闸门能不过就不过，要过就喂饱，要过很多次就一起过。</strong></p>
+<p>清单是评审用的，不是自动判分器：三问的答案依赖业务代价——同样是&quot;搬运 ID&quot;，内部演示工具和支付链路的容忍度完全不同。三问里出现分歧的地方，恰恰是设计讨论最该展开的地方。</p>
+<p><a id="deep-s5"></a></p>
+<h2>边界与延伸依据</h2>
+<p>边界说清楚：本文讲的是设计方向和排障方法，不等于任何框架照做就不会出错——模型重新生成参数是通用风险，具体的拆工具、传数据、补接口是每个系统的工程选择；文中批量合并的窗口参数是讨论出的起步值，没有线上实测；hook 方案的作用范围仅限&quot;身份传递&quot;这一环，不构成&quot;人物卡永不失败&quot;的承诺。</p>
+<p><strong>延伸依据</strong>：<a href="https://www.anthropic.com/research/writing-tools-for-agents">面向任务设计工具</a>、<a href="https://www.anthropic.com/research/code-execution-with-mcp">代码执行与 MCP</a>、<a href="https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills">Agent Skills 说明</a>、<a href="https://github.com/graphql/dataloader#batch-scheduling">DataLoader 批量调度</a>。</p>
+<p><strong>延伸阅读</strong>　<a href="%E8%AE%B2%E8%A7%A3-05-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%9C%80%E5%A5%BD%E7%94%A8%E7%9A%84%E6%98%AF%20Claude%20Code.html#cc-frame">为什么最好用的是 Claude Code</a>讨论人要付出多少纠正和恢复成本。<a href="%E8%AE%B2%E8%A7%A3-08-Agent%E8%AF%84%E6%B5%8B%E9%97%AD%E7%8E%AF.html">Agent 上线之后，怎么知道它真的变好了</a>进一步讨论如何验证改动。</p>
+<p><strong>理论锚点</strong>：参数分型与&quot;提示词是建议&quot;的完整论证见<a href="%E8%AE%B2%E8%A7%A3-04-%E6%8F%90%E7%A4%BA%E8%AF%8D%E4%B8%8E%E4%BB%A3%E7%A0%81%E8%BE%B9%E7%95%8C.html#ar-params">《Agent 系统可靠性：提示词、模型与代码的边界》</a>；文档与上下文设计见<a href="%E8%AE%B2%E8%A7%A3-07-%E6%96%87%E6%A1%A3%E5%8F%AF%E6%B5%8B%E8%AF%95%E5%8C%96.html#dk-views">《文档明明写了，Agent 为什么还是答错》</a>。</p>
+</article></details></main></div>
+<footer class="article-shell article-footer"><a href="../index.html#recommended">← 返回推荐阅读</a><span>铁甲依然在 · 0.4-review · 2026-12-15</span><a href="#article-top">回到顶部 ↑</a></footer>
+<dialog class="figure-dialog" aria-label="放大图示"><button class="figure-close" type="button" aria-label="关闭放大图示">关闭 ×</button><div class="figure-dialog-content"></div></dialog>
+</body></html>
