@@ -240,5 +240,18 @@
     "version": "0.4-review",
     "quick": "工程/scripts/articles/19-quick.html",
     "updated": "2026-12-15"
+  },
+  {
+    "n": "20",
+    "id": "show-20",
+    "title": "GPT-6.3 带给我的惊喜——AI 真的需要比人类聪明，才能超越人类吗？",
+    "markdown": "原文/GPT-6.3 带给我的惊喜——AI 真的需要比人类聪明，才能超越人类吗？.md",
+    "html": "阅读/讲解-20-GPT-6.3与短期未来.html",
+    "category": "趋势观察 & 未来",
+    "summary": "从「西苑世界」的一次创作经历，推演未来一到两年。一个能使用工具、检验结果，甚至给自己造工具的 AI，会怎样改变个人创造力、软件、职业分工和团队？",
+    "dateNote": "2026 年 12 月 15 日。开篇为个人体验，文中算例用于解释多步任务。对 2027 至 2028 年的判断是我的推演。",
+    "version": "2.0-review",
+    "quick": "工程/scripts/articles/20-quick.html",
+    "updated": "2026-12-15"
   }
 ]

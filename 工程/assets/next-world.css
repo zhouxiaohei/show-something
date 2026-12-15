@@ -1,0 +1,134 @@
+/* The article reader is dark. Put the central quote on light paper in both views. */
+body[data-article="show-20"] h1 > span {
+  display: inline-block;
+  max-width: 100%;
+}
+body[data-article="show-20"] h2 { text-wrap: balance }
+body[data-article="show-20"] main strong {
+  color: #fff;
+  font-weight: 800;
+}
+body[data-article="show-20"] blockquote:has(> p > strong:only-child) {
+  padding: clamp(18px, 3vw, 32px);
+  margin-block: 28px;
+  border: 0;
+  border-radius: 10px;
+  background: #e6f3ec;
+  font-size: clamp(19px, 2.1vw, 26px);
+  line-height: 1.67;
+  text-wrap: balance;
+}
+body[data-article="show-20"] blockquote p > strong:only-child {
+  color: #101d1d;
+  font-weight: 850;
+}
+body[data-article="show-20"] .source-note {
+  font-size: 13px;
+  color: #b5c7d7;
+}
+body[data-article="show-20"] .deep-content img {
+  width: 100%;
+  display: block;
+}
+body[data-article="show-20"] .deep-content p:has(> em:only-child) {
+  color: #b5c7d7;
+  font-size: 14px;
+}
+body[data-article="show-20"] .deep-content em { font-style: normal }
+.future-lab {
+  --machine: #8fd4be;
+  --human: #efbd87;
+  --spare: #4e6171;
+  --finish: #a2bdf7;
+  padding: clamp(16px, 3vw, 28px);
+  font-size: 15px;
+}
+.future-lab h3 { margin-top: 0; color: #fff }
+.future-lab label { display: block; font-size: 14px; font-weight: 600 }
+.future-lab output { float: right; font-variant-numeric: tabular-nums; color: var(--accent) }
+.future-lab input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 4px 0;
+  height: 30px;
+  cursor: pointer;
+  accent-color: var(--machine);
+}
+.future-lab input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.future-lab #check-time { accent-color: var(--human) }
+.future-lab #check-value { color: var(--human) }
+.future-lab .mode-buttons button { font-size: 14px; padding: 8px 14px }
+.future-lab .mode-buttons button:hover { border-color: var(--accent) }
+.future-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,220px), 1fr)); gap: 12px 30px }
+.future-lab .time-bar {
+  display: flex;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.time-bar span { flex-basis: 0 }
+.time-bar .machine, .time-key li:nth-child(1)::before { background: var(--machine) }
+.time-bar .human, .time-key li:nth-child(2)::before { background: var(--human) }
+.time-bar .spare, .time-key li:nth-child(3)::before { background: var(--spare) }
+.time-bar .finish, .time-key li:nth-child(4)::before { background: var(--finish) }
+.future-lab .time-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 14px 0 22px;
+  list-style: none;
+  font-size: 13px;
+  padding: 0;
+}
+.time-key li { margin: 0 }
+.time-key li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+}
+.future-lab [aria-live="polite"] {
+  margin: 16px 0 8px;
+  font-size: 16px;
+  font-weight: 650;
+  color: #d1f1e4;
+}
+.future-lab .future-note { color: #b2c3d3; font-size: 13px; margin-bottom: 0 }
+.prob-row { display: grid; grid-template-columns: 80px 1fr 68px; gap: 12px; font-size: 14px; align-items: center; margin-block: 12px }
+.prob-row > div { height: 14px; border-radius: 5px; overflow: hidden; background: #304153 }
+.prob-row i { height: 100%; display: block; background: #efb381 }
+.prob-row #new-bar { background: #9edec6 }
+.prob-row b { text-align: right; font-variant-numeric: tabular-nums }
+body[data-article="show-20"] .opening-line {
+  padding: 5px 0 5px 18px;
+  font-size: clamp(18px,1.6vw,21px);
+  border-left: 3px solid var(--accent);
+}
+@media (max-width: 500px) {
+  .prob-row { grid-template-columns: 68px 1fr 54px; font-size: 12px; gap: 6px }
+}
+@media (max-width: 760px) {
+  body[data-article="show-20"] .article-heading h1 { font-size: clamp(22px,6.35vw,31px) }
+  body[data-article="show-20"] .deep-content h1 { font-size: clamp(20px,5.8vw,26px) }
+  body[data-article="show-20"] .md-source { display: inline-block; margin-left: 0 }
+  body[data-article="show-20"] .deep { display: block }
+  body[data-article="show-20"] figcaption a { white-space: nowrap }
+  body[data-article="show-20"] .figure-top { flex-wrap: wrap; align-items: baseline; gap: 2px 10px }
+  body[data-article="show-20"] .figure-top span::after { content: "　左右滑动看全图 ↔" }
+  body[data-article="show-20"] .figure-top b { width: 100% }
+  body[data-article="show-20"] .article-shell.article-layout main { padding: 23px 16px }
+  body[data-article="show-20"] .article-heading .reader-tabs { gap: 5px }
+  body[data-article="show-20"] .reader-tabs a { padding-inline: 9px }
+  body[data-article="show-20"] .diagram-scroll > img { min-width: 630px }
+  body[data-article="show-20"] .diagram-scroll { padding: 8px 4px }
+  body[data-article="show-20"] .figure-dialog-content img { max-width: none; min-width: 760px }
+  body[data-article="show-20"] .figure-dialog-content { overflow: auto }
+  .future-lab .mode-buttons button { padding: 8px 10px; font-size: 13px }
+  .future-lab .time-key { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; font-size: 12px }
+}
+@media print {
+  body[data-article="show-20"] .diagram-scroll > img { min-width: 0 }
+  .future-lab { display: none }
+}

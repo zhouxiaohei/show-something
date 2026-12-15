@@ -15,13 +15,15 @@ for (const doc of manifest) {
   // Markdown images resolve from 原文/, whereas the reader lives in 阅读/.
   deep = deep.replace(/(?:href|src)="([^"]+)"/g, (whole, value) => {
     if (/^(?:https?:|mailto:|#|data:|\?)/.test(value)) return whole;
-    let decoded;
-    try { decoded = decodeURIComponent(value); } catch { decoded = value; }
-    const [file, fragment] = decoded.split('#');
+    // Only the path is a filesystem reference. Preserve category queries and anchors.
+    const [encodedPath] = value.split(/[?#]/, 1);
+    const suffix = value.slice(encodedPath.length);
+    let file;
+    try { file = decodeURIComponent(encodedPath); } catch { file = encodedPath; }
     const resolved = path.resolve(root, path.dirname(doc.markdown), file);
     if (!resolved.startsWith(root + path.sep)) throw new Error(`Out-of-project dependency in ${doc.markdown}: ${value}`);
     const rel = path.relative(path.dirname(path.join(root, doc.html)), resolved).split(path.sep).join('/');
-    return whole.replace(value, localUrl(rel) + (fragment ? '#' + fragment : ''));
+    return whole.replace(value, localUrl(rel) + suffix);
   });
   let quick = fs.readFileSync(path.join(root, doc.quick), 'utf8');
   const mdUrl = localUrl(path.relative(path.dirname(doc.html), doc.markdown).split(path.sep).join('/'));
