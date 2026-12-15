@@ -1,0 +1,114 @@
+/* Article 18. Use the reading page's existing type and color system. */
+.q18-lab, .q18-inventory, .q18-compare {
+  margin: 26px 0;
+  border: 1px solid #354d62;
+  border-radius: 12px;
+  background: #101c29;
+  padding: clamp(15px, 3vw, 28px);
+  font-variant-numeric: tabular-nums;
+}
+.q18-eyebrow {color: var(--teal); font-size: 12px; letter-spacing: .07em}
+.q18-total {display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 16px; margin-top: 8px; font-size: 13px; color: var(--muted)}
+.q18-total b {font-size: clamp(26px, 3.6vw, 42px); color: var(--ink); line-height: 1.5; letter-spacing: -.025em}
+.q18-strip {display: grid; grid-template-columns: 74.8883fr 14.3126fr 10.7964fr; gap: 3px; height: 23px; border-radius: 4px; overflow: hidden; margin: 18px 0}
+.q18-legend {padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; list-style: none; margin: 14px 0; font-size: 13px; color: #cddeea}
+.q18-legend li {display: inline-flex; gap: 7px; align-items: center; margin: 0}
+.q18-legend i {height: 10px; width: 10px; border-radius: 2px; flex: none}
+.q18-legend li:nth-child(1) i, .q18-strip i:nth-child(1) {background: #8ed6cb}
+.q18-legend li:nth-child(2) i, .q18-strip i:nth-child(2) {background: #91b6eb}
+.q18-legend li:nth-child(3) i, .q18-strip i:nth-child(3) {background: #ecbf87}
+.q18-inventory p, .q18-lab .q18-note {font-size: 13px; color: #adbfce; margin: 12px 0 0}
+.q18-links {display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 16px; margin-bottom: 0}
+.q18-links .md-source {margin-left: 0}
+.q18-questions {border-left: 3px solid var(--teal); padding: 12px 18px; background: #192a39; margin: 20px 0}
+.q18-questions p {margin: 4px 0}
+.q18-questions mark {background: #315f5b; color: #cefff0; padding: 1px 3px; border-radius: 4px}
+.q18-questions p + p mark {background: #3b4f76; color: #e0ebff}
+.q18-tokens, .q18-tape {display: grid; grid-template-columns: repeat(16, minmax(0,1fr)); gap: 5px; margin: 20px 0}
+.q18-tokens span, .q18-tape span {padding: 8px 0; background: #223548; border-radius: 5px; text-align: center; font-size: 14px; font-weight: 550; white-space: nowrap}
+.q18-tokens small {color: #aac0d6; font-size: 10px; display: block; line-height: 1.35}
+.q18-tokens .q18-focus {background: #274d50; color: #c3f4ea; box-shadow: inset 0 0 0 1px #528581}
+.q18-tokens .q18-focus small {color: var(--accent)}
+.q18-lab {scroll-margin-top: 10px}
+.q18-lab h3 {margin: 6px 0 12px; color: var(--ink); font-size: 22px}
+.q18-lab p, .q18-compare p {font-size: 15px; line-height: 1.8}
+.q18-lab button {font-size: 14px; padding: 7px 15px; border: 1px solid #496076; color: var(--ink); background: #1e3042; border-radius: 6px; cursor: pointer; min-height: 42px}
+.q18-lab button:is([aria-pressed=true], [data-dir="1"]:enabled) {background: #a2ded6; border-color: #a2ded6; color: #102e38; font-weight: 650}
+.q18-lab button:hover:enabled {border-color: #a2ded6}
+.q18-lab button:disabled {color: #92a8bb; background: #162431; border-color: #34485b; cursor: default}
+.q18-lab button.q18-reset {margin-left: auto; background: none; border-color: transparent; color: var(--blue); padding-inline: 8px}
+.q18-lab button.q18-reset:disabled {color: #879bae}
+.q18-controls {padding: 8px 0 14px; font-size: 13px}
+.q18-controls label {font-weight: bold}
+.q18-controls input {display: block; margin: 0; width: 100%; accent-color: var(--accent); cursor: pointer; height: 34px}
+.q18-controls input:focus-visible {outline: 2px solid var(--accent)}
+.q18-labels, .q18-lab-bottom, .q18-actions, .q18-modes {display: flex; align-items: center; flex-wrap: wrap; gap: 9px}
+.q18-labels {justify-content: space-between; color: #b6c9db; font-size: 12px}
+.q18-grid {display: grid; grid-template-columns: 1.05fr 1fr 3.6fr .9fr 1.15fr; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #2d4154; font-size: 15px; text-align: right}
+.q18-grid > :first-child {text-align: left}
+.q18-head {color: var(--muted); font-size: 12px}
+.q18-level {isolation: isolate; position: relative; background: #1b2b3e; border-radius: 4px; overflow: hidden; padding-inline: 8px}
+.q18-level i {z-index: -1; position: absolute; inset: 0 auto 0 0; background: #455365}
+[data-value="4"] .q18-level i {background: #924e4b}
+[data-value="-2"] .q18-level i {background: #365d95}
+[data-value="4"] b {color: #ffb9ab}
+[data-value="-2"] b {color: #adcfff}
+.q18-lab-bottom {margin-top: 12px; font-size: 15px}
+.q18-lab output {font-size: 24px; color: var(--teal); margin-left: 8px; font-weight: bold}
+.q18-compare {display: grid; grid-template-columns: 1fr 1fr; padding: 0; gap: 0}
+.q18-compare div {padding: 18px 22px}
+.q18-compare div + div {border-left: 1px solid #354d62}
+.q18-compare h3, .q18-compare p {margin: 3px 0}
+.q18-compare h3 {font-size: 16px}
+.q18-tape {grid-template-columns: repeat(9,minmax(0,1fr)); gap: 6px; margin-bottom: 12px}
+.q18-tape span {border: 1px solid transparent}
+.q18-tape .now {background: #8ed6cb; color: #102935}
+.q18-tape .past {color: #bcd7ff; background: #223d61; border-color: #5076a7}
+.q18-tape .next {color: #ecc38e; background: #352f2c; border: 1px dashed #ecbf87}
+.q18-stats {display: grid; grid-template-columns: repeat(3,1fr); margin-block: 18px; padding: 14px 0; border-block: 1px solid #354d62; color: #afc4d9; font-size: 13px; text-align: center}
+.q18-stats b {display: block; color: #e9f4ff; line-height: 1.25; font-size: 25px}
+.q18-stats div + div {border-left: 1px solid #354d62}
+.q18-current b {color: var(--teal)}
+.q18-current p {margin: 4px 0 16px}
+.q18-actions + .q18-note {margin-top: 16px}
+[data-article="show-18"] .deep-content > p > img {display: block; margin: 22px auto}
+[data-article="show-18"] .deep-content > p:has(> a[id]:only-child) {height: 0; margin: 0}
+[data-article="show-18"] .deep-content a[id] {display: block}
+[data-article="show-18"] .deep-content > pre {white-space: pre-wrap; overflow-wrap: anywhere}
+[data-article="show-18"] .deep-content > pre:has(.language-bash) {white-space: pre}
+@media (max-width: 1100px) {
+  .q18-tokens {grid-template-columns: repeat(8,minmax(0,1fr))}
+}
+@media (max-width: 620px) {
+  .q18-compare {grid-template-columns: 1fr}
+  .q18-compare div + div {border-left: 0; border-top: 1px solid #354d62}
+  .q18-lab, .q18-inventory {margin-inline: -7px; padding: 15px 12px}
+  .q18-lab h3 {font-size: 18px}
+  .q18-grid {font-size: 12px; grid-template-columns: .85fr 1.25fr 2fr .8fr 1.3fr; gap: 4px}
+  .q18-level {padding-inline: 4px}
+  .q18-tape {grid-template-columns: repeat(6,minmax(0,1fr))}
+  .q18-tokens {gap: 3px}
+  .q18-tokens span, .q18-tape span {font-size: 12px}
+  .q18-lab button {font-size: 13px; padding-inline: 9px}
+  .q18-legend {column-gap: 13px; font-size: 12px}
+  .q18-stats {font-size: 12px}
+  .q18-current p {font-size: 14px}
+}
+@media (max-width: 372px) {
+  .q18-tokens {grid-template-columns: repeat(4,minmax(0,1fr))}
+  .q18-lab-bottom, .q18-actions, .q18-modes {gap: 4px}
+  .q18-lab button {padding-inline: 6px}
+}
+@media print {
+  .q18-controls,.q18-actions,.q18-reset,.q18-modes {display: none}
+  .q18-lab,.q18-questions,.q18-inventory,.q18-compare {background: white; color: #223448; break-inside: avoid}
+  .q18-lab *, .q18-inventory * {color: #223448!important}
+}
+
+[data-article="show-18"] .deep-content :is(h1,h2,h3) {text-wrap: balance}
+.q18-jumps {display: flex; flex-wrap: wrap; gap: 8px 25px; margin-top: 22px; font-size: 14px}
+.q18-jumps a {color: var(--teal); border-bottom: 1px dotted #5e928d}
+@media (max-width: 380px) {
+  .q18-grid {font-size: 11px; gap: 3px}
+  .q18-level {padding-inline: 2px}
+}

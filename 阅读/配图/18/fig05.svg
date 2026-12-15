@@ -18,7 +18,7 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="1100" height="1060" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.3" />
-  <text x="38" y="48" font-size="18" fill="#236AC2" text-anchor="start" font-weight="600">05</text>
+  <text x="38" y="48" font-size="18" fill="#236AC2" text-anchor="start" font-weight="600">06</text>
   <text x="88" y="48" font-size="29" fill="#172B43" text-anchor="start" font-weight="600">LoRA / QLoRA：冻结基座，学习低秩增量</text>
   <text x="88" y="79" font-size="17" fill="#526579" text-anchor="start" font-weight="400">绿色只表示可训练适配器；量化改变基座的存储与计算方式</text>
   <text x="64" y="291" font-size="22" fill="#172B43" text-anchor="start" font-weight="600">输入 z</text>

@@ -203,15 +203,15 @@
     },
     {
       "id": "show-18",
-      "version": "0.1-review",
+      "version": "1.0-review",
       "status": "local-review",
       "markdown": "原文/钥匙在哪个盒子里？七张图看懂大模型如何回答和学习.md",
       "html": "阅读/讲解-18-大模型如何回答和学习.html",
-      "markdown_version": "0.1-review",
-      "html_version": "0.1-review",
-      "last_paired_version": "0.1-review",
+      "markdown_version": "1.0-review",
+      "html_version": "1.0-review",
+      "last_paired_version": "1.0-review",
       "specification": "SHOW v3.3（2026-10-29）",
-      "stage_note": "2026-12-14 初稿。图解与深入版共用七幅图，分词计数已本地复算，构造题及计算示例未作模型效果评测。"
+      "stage_note": "2026-12-15 按架构科普重写，保留原文和阅读页地址。图解版附注意力与生成交互，深入版用 Qwen2.5-7B-Instruct 核算参数与第一层单个头，附复算脚本。模型回答和训练效果未实测。"
     },
     {
       "id": "show-19",

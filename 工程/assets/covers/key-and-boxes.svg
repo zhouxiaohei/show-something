@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" fill="none" role="img" aria-labelledby="title desc">
   <title id="title">钥匙在哪个盒子里？</title>
-  <desc id="desc">一把黄铜钥匙从蓝盒移到红盒，浅色的公交卡留在蓝盒中。</desc>
+  <desc id="desc">钥匙放在红盒里，手机放在蓝盒里。</desc>
   <defs>
     <radialGradient id="glow">
       <stop stop-color="#355073" stop-opacity=".57"/>
@@ -28,8 +28,8 @@
     <path d="m126 229 115-45 115 45-115 60z" fill="#142740" stroke="#94c9ff" stroke-width="5"/>
     <g transform="translate(183 166) rotate(-12 57 57)">
       <rect width="116" height="118" rx="14" fill="#a9dedc"/>
-      <path d="M0 24h116v19H0z" fill="#347282"/>
-      <path d="M20 64h33" stroke="#347282" stroke-width="9"/>
+      <rect x="7" y="7" width="102" height="105" rx="9" fill="#295975"/>
+      <path d="M44 15h28" stroke="#a9dedc" stroke-width="6"/>
     </g>
     <path d="m126 229 115 47v119l-115-48z" fill="url(#blue)" stroke="#8ec6fa" stroke-width="4"/>
     <path d="m356 229-115 47v119l115-48z" fill="#254b76" stroke="#8ec6fa" stroke-width="4"/>

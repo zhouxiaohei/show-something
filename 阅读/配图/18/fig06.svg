@@ -24,7 +24,7 @@
     </marker>
   </defs>
   <rect x="0" y="0" width="1100" height="980" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.3" />
-  <text x="38" y="48" font-size="18" fill="#236AC2" text-anchor="start" font-weight="600">06</text>
+  <text x="38" y="48" font-size="18" fill="#236AC2" text-anchor="start" font-weight="600">05</text>
   <text x="88" y="48" font-size="29" fill="#172B43" text-anchor="start" font-weight="600">训练：先预测，再用误差更新参数</text>
   <text x="88" y="79" font-size="17" fill="#526579" text-anchor="start" font-weight="400">以自回归预训练 / SFT 为例 · LoRA 与 QLoRA 是可选参数更新方式</text>
   <text x="40" y="141" font-size="20" fill="#236AC2" text-anchor="start" font-weight="600">前向：得到预测与损失</text>
@@ -60,7 +60,7 @@
   <path d="M191 435H16V720H526V786" fill="none" stroke="#6A55A1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#m18-6-arr-6a55a1)" stroke-dasharray="5 5" />
   <text x="39" y="512" font-size="16" fill="#6A55A1" text-anchor="start" font-weight="400">定期验证</text>
   <path d="M40 528L1060 528" fill="none" stroke="#9BACBC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-  <text x="40" y="573" font-size="23" fill="#172B43" text-anchor="start" font-weight="600">参数更新方式 · 三选一，并非连续三个阶段</text>
+  <text x="40" y="573" font-size="23" fill="#172B43" text-anchor="start" font-weight="600">三种常见的参数更新方式 · 按任务选择</text>
   <rect x="40" y="607" width="313" height="94" rx="12" fill="#EAF3FF" stroke="#236AC2" stroke-width="1.3" />
   <text x="196.5" y="650.0" font-size="23" fill="#172B43" text-anchor="middle" font-weight="600">全参训练</text>
   <text x="196.5" y="678.0" font-size="16" fill="#526579" text-anchor="middle" font-weight="400">主干参数一起更新</text>
